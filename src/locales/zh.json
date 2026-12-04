@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "我目前与 SMART 有研究关联，专注于执行任务的程序化智能体。",
+  "Current affiliation": "当前关联机构",
+  "Procedural agents for task execution": "用于任务执行的程序化智能体",
+  "procedural agents": "程序化智能体",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "我的研究也涉及图智能、基于图证据的语言模型、边缘 AI 和分布式系统。",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "可复现的图推理评测基准，包含配对节点重命名测试、可检查的模型回答与浏览器评测工具。",
   "Page not found": "页面未找到",
   "CV update in progress": "履历更新中",

@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "Jelenleg a SMART-hoz kapcsolódom, és feladatvégrehajtó procedurális ágenseken dolgozom.",
+  "Current affiliation": "Jelenlegi intézményi kapcsolat",
+  "Procedural agents for task execution": "Procedurális ágensek feladatvégrehajtáshoz",
+  "procedural agents": "procedurális ágensek",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "Kutatásaim a gráfintelligenciára, bizonyítékokra alapozott nyelvi modellekre, peremhálózati MI-re és elosztott rendszerekre is kiterjednek.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "Reprodukálható gráfkövetkeztetési benchmark párosított csomópont-átnevezési tesztekkel, megtekinthető modellválaszokkal és böngészős kiértékeléssel.",
   "Page not found": "Az oldal nem található",
   "CV update in progress": "Az önéletrajz frissítése folyamatban",

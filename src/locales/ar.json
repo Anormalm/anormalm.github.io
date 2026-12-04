@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "أنا مرتبط حاليًا بـ SMART، وأعمل على وكلاء إجرائيين لتنفيذ المهام.",
+  "Current affiliation": "الانتماء المؤسسي الحالي",
+  "Procedural agents for task execution": "وكلاء إجرائيون لتنفيذ المهام",
+  "procedural agents": "وكلاء إجرائيون",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "تشمل أبحاثي أيضًا ذكاء الرسوم البيانية، والنماذج اللغوية المستندة إلى الأدلة، والذكاء الاصطناعي الطرفي، والأنظمة الموزعة.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "معيار قابل لإعادة الإنتاج للاستدلال على الرسوم البيانية، مع اختبارات مزدوجة لإعادة تسمية العقد، وإجابات نماذج قابلة للفحص، وأداة تقييم في المتصفح.",
   "Page not found": "الصفحة غير موجودة",
   "CV update in progress": "جارٍ تحديث السيرة الذاتية",

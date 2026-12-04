@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { FiArrowLeft, FiArrowRight, FiExternalLink } from 'react-icons/fi';
 import { publications } from '../data/portfolio';
+import { CURRENT_PROFILE } from '../data/profile';
 import { useLanguage } from '../context/LanguageContext';
 
 const EXPERIENCE = [
@@ -25,13 +26,14 @@ const EXPERIENCE = [
 ];
 
 const RESEARCH = [
+  CURRENT_PROFILE.research,
   'Graph-grounded language models',
   'Graph learning and generalization',
   'Adaptive graph evidence',
   'On-device multimodal systems',
 ];
 
-const RESEARCH_ZH = ['基于图证据的语言模型', '图学习与泛化', '自适应图证据', '端侧多模态系统'];
+const RESEARCH_ZH = [CURRENT_PROFILE.researchZh, '基于图证据的语言模型', '图学习与泛化', '自适应图证据', '端侧多模态系统'];
 
 const SKILLS = [
   'Python',
@@ -226,6 +228,14 @@ const CV = () => {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <section className="tech-panel rounded-3xl p-6 md:p-7">
+            <div className="mb-7 border-b border-[var(--line)] pb-7">
+              <div className="eyebrow">{isChinese ? '当前关联机构' : 'Current affiliation'}</div>
+              <h2 translate="no" className="font-display mt-4 text-xl">{CURRENT_PROFILE.affiliation}</h2>
+              <a href={CURRENT_PROFILE.affiliationUrl} target="_blank" rel="noopener noreferrer" translate="no" className="mt-2 inline-block text-sm leading-6 text-[var(--accent)] hover:underline">
+                {CURRENT_PROFILE.affiliationName}
+              </a>
+              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{isChinese ? CURRENT_PROFILE.researchZh : CURRENT_PROFILE.research}</p>
+            </div>
             <div className="eyebrow">{isChinese ? '经历' : 'Experience'}</div>
             <div className="mt-6 space-y-4">
               {EXPERIENCE.map((item) => (

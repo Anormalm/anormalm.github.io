@@ -3,9 +3,25 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { PAGES, SITE_URL, canonicalUrl } from '../src/data/pages.js';
+import { CURRENT_PROFILE } from '../src/data/profile.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, dist), 'utf8');
+
+test('current SMART affiliation and procedural-agent focus ship in crawlable pages and metadata', async () => {
+  const home = await read('index.html');
+  const cv = await read('cv/index.html');
+  for (const html of [home, cv]) {
+    assert.ok(html.includes(CURRENT_PROFILE.affiliationName));
+    assert.match(html, /procedural[- ]agent/i);
+  }
+  assert.ok(home.includes(`Current signal: ${CURRENT_PROFILE.focus}`));
+  assert.ok(cv.includes(`href="${CURRENT_PROFILE.affiliationUrl}"`));
+  assert.match(cv, /Current affiliation/);
+  assert.match(cv, /TikTok · BRIC/);
+  assert.match(cv, /National University of Singapore · DistDNA/);
+  assert.match(cv, /CV update in progress/);
+});
 
 test('each public route ships crawlable content, its own metadata, and working client assets', async () => {
   const descriptions = new Set();

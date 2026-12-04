@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "ปัจจุบันผมมีความเกี่ยวข้องกับ SMART และทำงานด้านเอเจนต์เชิงกระบวนการเพื่อการปฏิบัติงาน",
+  "Current affiliation": "สังกัดปัจจุบัน",
+  "Procedural agents for task execution": "เอเจนต์เชิงกระบวนการเพื่อการปฏิบัติงาน",
+  "procedural agents": "เอเจนต์เชิงกระบวนการ",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "งานวิจัยของผมยังครอบคลุมความฉลาดเชิงกราฟ โมเดลภาษาที่อิงหลักฐาน AI ที่ขอบเครือข่าย และระบบกระจาย",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "เกณฑ์ทดสอบการให้เหตุผลบนกราฟที่ทำซ้ำได้ พร้อมการทดสอบเปลี่ยนชื่อโหนดแบบจับคู่ คำตอบโมเดลที่ตรวจสอบได้ และเครื่องมือประเมินในเบราว์เซอร์",
   "Page not found": "ไม่พบหน้านี้",
   "CV update in progress": "กำลังอัปเดตประวัติย่อ",

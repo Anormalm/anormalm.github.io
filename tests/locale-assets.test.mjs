@@ -12,6 +12,11 @@ const required = [
   'Choose a language',
   'Computer Engineering at NUS. Working across machine learning research and systems.',
   'I’m a Computer Engineering student at NUS in Singapore.',
+  'I’m currently affiliated with SMART, working on procedural agents for task execution.',
+  'Current affiliation',
+  'Procedural agents for task execution',
+  'procedural agents',
+  'My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.',
   'Translations are stored with the site. Technical names and PDFs keep their original wording.',
 ];
 

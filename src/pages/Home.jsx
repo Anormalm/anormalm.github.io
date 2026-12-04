@@ -8,6 +8,7 @@ import Marquee from '../components/Marquee';
 import ProjectCard from '../components/ProjectCard';
 import GeoSignal from '../components/GeoSignal';
 import { projects } from '../data/portfolio';
+import { CURRENT_PROFILE } from '../data/profile';
 import { useLanguage } from '../context/LanguageContext';
 
 const FEATURED_PROJECTS = projects.filter((project) => project.featured);
@@ -55,7 +56,7 @@ const SIGNAL_NODES = [
 const INTRO_FACTS = [
   'I’m a Computer Engineering student at NUS in Singapore.',
   'My academic detours include a second major in Innovation & Design and a minor in Mathematics.',
-  'I spend most of my research time around graph intelligence, grounded language models, edge AI, and distributed systems.',
+  'My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.',
   'One question I keep returning to is whether a model understands an actual graph—or merely the order in which someone wrote it down.',
   'I’ve also benchmarked quantized vision-language models on a Jetson Orin Nano Super: tiny hardware with surprisingly big opinions.',
   'My projects wander from DeFi detection and persistent memory systems to a natural-language programming language called Linguine.',
@@ -71,7 +72,7 @@ const INTRO_FACTS = [
 const INTRO_FACTS_ZH = [
   '我是新加坡国立大学计算机工程专业的学生。',
   '同时修读创新与设计第二专业，以及数学辅修。',
-  '我的研究主要围绕图智能、基于图证据的语言模型、边缘 AI 和分布式系统。',
+  '我的研究也涉及图智能、基于图证据的语言模型、边缘 AI 和分布式系统。',
   '我经常追问：模型真的理解了一张图，还是只记住了它被写下来的顺序？',
   '我也在 Jetson Orin Nano Super 上评测过量化视觉语言模型——硬件很小，脾气不小。',
   '我的项目从 DeFi 欺诈检测、持久记忆系统，一路走到名为 Linguine 的自然语言编程语言。',
@@ -87,10 +88,8 @@ const INTRO_FACTS_ZH = [
 const SignalText = ({ ghostMode }) => {
   const { isChinese, t } = useLanguage();
   const [typedText] = useTypewriter({
-    words: (isChinese
-      ? ['基于图证据的语言模型', '自适应图证据', '边缘多模态推理', '分布式机器学习系统']
-      : ['graph-grounded language models', 'adaptive graph evidence', 'edge multimodal inference', 'distributed ML systems']).map(t),
-    loop: 0,
+    words: [t(isChinese ? CURRENT_PROFILE.focusZh : CURRENT_PROFILE.focus)],
+    loop: 1,
     typeSpeed: 52,
     deleteSpeed: 28,
     delaySpeed: 1450,
@@ -191,7 +190,7 @@ const Home = () => {
             <div className="intro-console">
               <p className="intro-copy" aria-live="polite">
                 <strong>{isChinese ? '我是胡立凡。' : 'I’m Lifan Hu.'}</strong>
-                <span className="intro-baseline"> {isChinese ? '目前在 TikTok BRIC 团队担任机器学习工程实习生，并在新加坡国立大学担任研究助理。' : 'Right now, I’m a Machine Learning Engineer Intern with TikTok’s BRIC team and a Research Assistant at NUS.'}</span>
+                <span className="intro-baseline"> {isChinese ? CURRENT_PROFILE.introZh : CURRENT_PROFILE.intro}</span>
                 <AnimatePresence initial={false}>
                   {introFacts.slice(0, revealedFactCount).map((fact, index) => (
                     <Motion.span

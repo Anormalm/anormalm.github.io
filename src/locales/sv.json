@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "Jag är för närvarande knuten till SMART och arbetar med procedurala agenter för att utföra uppgifter.",
+  "Current affiliation": "Nuvarande anknytning",
+  "Procedural agents for task execution": "Procedurala agenter för uppgiftsutförande",
+  "procedural agents": "procedurala agenter",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "Min forskning omfattar även grafintelligens, evidensförankrade språkmodeller, edge-AI och distribuerade system.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "Ett reproducerbart benchmark för grafresonemang med parade tester av namnbyten på noder, granskningsbara modellsvar och utvärdering i webbläsaren.",
   "Page not found": "Sidan hittades inte",
   "CV update in progress": "CV uppdateras",

@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "தற்போது SMART உடன் இணைந்து, பணிகளைச் செயல்படுத்துவதற்கான செயல்முறை முகவர்கள் குறித்துப் பணியாற்றுகிறேன்.",
+  "Current affiliation": "தற்போதைய நிறுவனத் தொடர்பு",
+  "Procedural agents for task execution": "பணிகளைச் செயல்படுத்துவதற்கான செயல்முறை முகவர்கள்",
+  "procedural agents": "செயல்முறை முகவர்கள்",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "எனது ஆராய்ச்சி வரைபட நுண்ணறிவு, ஆதார அடிப்படையிலான மொழி மாதிரிகள், விளிம்பு AI மற்றும் பகிர்ந்தளிக்கப்பட்ட அமைப்புகளையும் உள்ளடக்கியது.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "முனைகளின் பெயர்மாற்ற இணைச் சோதனைகள், ஆய்வு செய்யக்கூடிய மாதிரி பதில்கள் மற்றும் உலாவி மதிப்பீட்டுக் கருவி கொண்ட மறுஉருவாக்கக்கூடிய வரைபடத் தர்க்க அளவுகோல்.",
   "Page not found": "பக்கம் காணப்படவில்லை",
   "CV update in progress": "சுயவிவரம் புதுப்பிக்கப்படுகிறது",

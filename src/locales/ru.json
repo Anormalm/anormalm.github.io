@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "Сейчас я связан со SMART и работаю над процедурными агентами для выполнения задач.",
+  "Current affiliation": "Текущая аффилиация",
+  "Procedural agents for task execution": "Процедурные агенты для выполнения задач",
+  "procedural agents": "процедурные агенты",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "Мои исследования также охватывают графовый интеллект, языковые модели с опорой на данные, периферийный ИИ и распределённые системы.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "Воспроизводимый бенчмарк рассуждений на графах с парными тестами переименования узлов, доступными для проверки ответами моделей и оценкой в браузере.",
   "Page not found": "Страница не найдена",
   "CV update in progress": "Резюме обновляется",

@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "Saat ini saya berafiliasi dengan SMART dan mengerjakan agen prosedural untuk pelaksanaan tugas.",
+  "Current affiliation": "Afiliasi saat ini",
+  "Procedural agents for task execution": "Agen prosedural untuk pelaksanaan tugas",
+  "procedural agents": "agen prosedural",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "Penelitian saya juga mencakup kecerdasan graf, model bahasa berbasis bukti, AI edge, dan sistem terdistribusi.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "Tolok ukur penalaran graf yang dapat direproduksi, dengan uji penggantian nama simpul berpasangan, respons model yang dapat diperiksa, dan evaluasi berbasis peramban.",
   "Page not found": "Halaman tidak ditemukan",
   "CV update in progress": "CV sedang diperbarui",

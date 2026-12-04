@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "현재 SMART에 소속되어 작업 수행을 위한 절차형 에이전트를 연구하고 있습니다.",
+  "Current affiliation": "현재 소속",
+  "Procedural agents for task execution": "작업 수행을 위한 절차형 에이전트",
+  "procedural agents": "절차형 에이전트",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "그래프 지능, 근거 기반 언어 모델, 엣지 AI, 분산 시스템도 연구하고 있습니다.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "노드 이름 변경 쌍 테스트, 확인 가능한 모델 응답, 브라우저 평가 도구를 갖춘 재현 가능한 그래프 추론 벤치마크。",
   "Page not found": "페이지를 찾을 수 없습니다",
   "CV update in progress": "이력서 업데이트 중",

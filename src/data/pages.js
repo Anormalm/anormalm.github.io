@@ -1,3 +1,5 @@
+import { CURRENT_PROFILE } from './profile.js';
+
 export const SITE_URL = 'https://anormalm.com';
 
 // Shared by the client and the GitHub Pages build, so direct visits and
@@ -6,7 +8,7 @@ export const PAGES = {
   '/': {
     title: 'Lifan Hu | ML Systems & Research', titleZh: '胡立凡｜机器学习系统与研究',
     heading: 'I build systems that think and move.',
-    description: 'Lifan Hu is a Machine Learning Engineer Intern at TikTok and Research Assistant at NUS working on graph ML, language-model evaluation, multimodal inference, and production systems.',
+    description: CURRENT_PROFILE.description,
   },
   '/projects': {
     title: 'Projects | Lifan Hu', titleZh: '项目｜胡立凡',
@@ -25,7 +27,7 @@ export const PAGES = {
   },
   '/cv': {
     title: 'CV | Lifan Hu', titleZh: '履历｜胡立凡', heading: 'Hu Lifan',
-    description: 'Research, publications, education, and engineering experience of Lifan Hu at NUS, TikTok, and MAHLE. The downloadable CV is being updated.',
+    description: 'Lifan Hu’s current SMART affiliation, procedural-agent research, publications, education, and engineering experience. The downloadable CV is being updated.',
   },
   '/contact': {
     title: 'Contact | Lifan Hu', titleZh: '联系｜胡立凡', heading: 'Let’s compare notes.',

@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "در حال حاضر با SMART وابستگی پژوهشی دارم و روی عامل‌های رویه‌ای برای اجرای وظایف کار می‌کنم.",
+  "Current affiliation": "وابستگی سازمانی کنونی",
+  "Procedural agents for task execution": "عامل‌های رویه‌ای برای اجرای وظایف",
+  "procedural agents": "عامل‌های رویه‌ای",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "پژوهش من هوش گرافی، مدل‌های زبانی مبتنی بر شواهد، هوش مصنوعی لبه و سامانه‌های توزیع‌شده را نیز در بر می‌گیرد.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "معیار بازتولیدپذیر استدلال گرافی با آزمون‌های جفتی تغییر نام گره‌ها، پاسخ‌های قابل بررسی مدل و ابزار ارزیابی در مرورگر.",
   "Page not found": "صفحه پیدا نشد",
   "CV update in progress": "رزومه در حال به‌روزرسانی است",

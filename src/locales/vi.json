@@ -1,4 +1,9 @@
 {
+  "I’m currently affiliated with SMART, working on procedural agents for task execution.": "Hiện tôi có liên kết với SMART và đang nghiên cứu các tác tử theo quy trình để thực hiện nhiệm vụ.",
+  "Current affiliation": "Liên kết tổ chức hiện tại",
+  "Procedural agents for task execution": "Tác tử theo quy trình để thực hiện nhiệm vụ",
+  "procedural agents": "tác tử theo quy trình",
+  "My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.": "Nghiên cứu của tôi còn bao gồm trí tuệ đồ thị, mô hình ngôn ngữ dựa trên bằng chứng, AI biên và hệ thống phân tán.",
   "A reproducible graph-reasoning benchmark with paired node-renaming tests, inspectable model responses, and a browser-based evaluation runner.": "Bộ đánh giá suy luận trên đồ thị có thể tái lập, với phép thử đổi tên nút theo cặp, câu trả lời mô hình có thể kiểm tra và công cụ đánh giá trên trình duyệt.",
   "Page not found": "Không tìm thấy trang",
   "CV update in progress": "Đang cập nhật CV",
