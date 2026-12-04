@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight, FiExternalLink } from 'react-icons/fi';
-import { publications } from '../data/portfolio';
+import { publications, researchProjects } from '../data/portfolio';
 import { CURRENT_PROFILE } from '../data/profile';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -24,16 +25,6 @@ const EXPERIENCE = [
     placeZh: '马勒热管理系统',
   },
 ];
-
-const RESEARCH = [
-  CURRENT_PROFILE.research,
-  'Graph-grounded language models',
-  'Graph learning and generalization',
-  'Adaptive graph evidence',
-  'On-device multimodal systems',
-];
-
-const RESEARCH_ZH = [CURRENT_PROFILE.researchZh, '基于图证据的语言模型', '图学习与泛化', '自适应图证据', '端侧多模态系统'];
 
 const SKILLS = [
   'Python',
@@ -275,15 +266,35 @@ const CV = () => {
             </section>
           </div>
 
-          <section className="tech-panel rounded-3xl p-6 md:p-7 lg:col-span-2">
-            <div className="eyebrow">{isChinese ? '研究方向' : 'Selected research'}</div>
-            <ul className="mt-5 grid gap-3 md:grid-cols-2">
-              {(isChinese ? RESEARCH_ZH : RESEARCH).map((topic) => (
-                <li key={topic} className="rounded-2xl border border-[var(--line)] bg-[var(--paper)]/70 p-5 font-display text-lg">
-                  {topic}
-                </li>
-              ))}
-            </ul>
+          <section id="research" aria-labelledby="research-heading" className="tech-panel rounded-3xl p-6 md:p-7 lg:col-span-2">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 id="research-heading" className="eyebrow">{isChinese ? '研究项目' : 'Selected research'}</h2>
+              <Link to="/projects" className="text-sm text-[var(--accent)] hover:underline">{isChinese ? '查看完整索引' : 'See the full index'}</Link>
+            </div>
+            <p className="mt-5 border-l-2 border-[var(--accent)] pl-4 text-base leading-7">
+              <span className="block text-sm text-[var(--muted)]">{isChinese ? '当前信号' : 'Current signal'}</span>
+              <strong className="font-medium">{isChinese ? CURRENT_PROFILE.researchZh : CURRENT_PROFILE.research}</strong>
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {researchProjects.map((project) => {
+                const title = isChinese && project.titleZh ? project.titleZh : project.title;
+                return (
+                  <article key={project.title} className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--paper)]/70 p-5">
+                    <h3 translate="no" className="font-display text-xl">{title}</h3>
+                    <p className="mt-2 text-xs text-[var(--accent)]">{isChinese && project.statusZh ? project.statusZh : project.status}</p>
+                    <p className="mt-3 flex-1 text-base leading-7 text-[var(--muted)]">{isChinese ? project.descriptionZh : project.description}</p>
+                    <div className="mt-5 flex flex-wrap gap-5 text-sm text-[var(--accent)]">
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:underline" aria-label={isChinese ? `在 GitHub 查看 ${title}` : `View ${project.title} on GitHub`}>
+                        {isChinese ? '源码' : 'Source'}
+                      </a>
+                      {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="hover:underline" aria-label={isChinese ? `打开 ${title} 在线项目` : `Open live ${project.title} project`}>
+                        {isChinese ? '在线' : 'Live'}
+                      </a>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </section>
 
           <section className="tech-panel rounded-3xl p-6 md:p-7">

@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { PAGES, NOT_FOUND, SITE_URL, canonicalUrl } from '../src/data/pages.js';
-import { projects, publications, writings } from '../src/data/portfolio.js';
+import { projects, publications, researchProjects, writings } from '../src/data/portfolio.js';
 import { CURRENT_PROFILE } from '../src/data/profile.js';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -14,7 +14,7 @@ const contentFor = (path) => {
   if (path === '/') return `<p>I'm Lifan Hu. ${escape(CURRENT_PROFILE.intro)}</p><p>Current signal: ${escape(CURRENT_PROFILE.focus)}</p><h2>Selected work</h2>${projectList(projects.filter((project) => project.featured))}`;
   if (path === '/projects') return projectList(projects);
   if (path === '/writings') return list(writings.map((writing) => `${link(writing.link, writing.title)} — ${escape(writing.excerpt)}`));
-  if (path === '/cv') return `<p>CV update in progress. PDF downloads are temporarily unavailable.</p><h2>Current affiliation</h2><p>${link(CURRENT_PROFILE.affiliationUrl, `${CURRENT_PROFILE.affiliation} · ${CURRENT_PROFILE.affiliationName}`)}</p><p>${escape(CURRENT_PROFILE.research)}</p><h2>Experience</h2><ul><li>Machine Learning Engineer Intern · TikTok · BRIC</li><li>Research Assistant · National University of Singapore · DistDNA</li><li>Digital Developer Intern · MAHLE Thermal Systems</li></ul><h2>Publications</h2>${list(publications.map((publication) => `${publication.link ? link(publication.link, publication.title) : escape(publication.title)} — ${escape(publication.venue)}`))}`;
+  if (path === '/cv') return `<p>CV update in progress. PDF downloads are temporarily unavailable.</p><h2>Current affiliation</h2><p>${link(CURRENT_PROFILE.affiliationUrl, `${CURRENT_PROFILE.affiliation} · ${CURRENT_PROFILE.affiliationName}`)}</p><p>${escape(CURRENT_PROFILE.research)}</p><h2>Experience</h2><ul><li>Machine Learning Engineer Intern · TikTok · BRIC</li><li>Research Assistant · National University of Singapore · DistDNA</li><li>Digital Developer Intern · MAHLE Thermal Systems</li></ul><section id="research"><h2>Selected research</h2>${list(researchProjects.map((project) => `${link(project.live || project.link, project.title)} — ${escape(project.status)}. ${escape(project.description)}`))}</section><h2>Publications</h2>${list(publications.map((publication) => `${publication.link ? link(publication.link, publication.title) : escape(publication.title)} — ${escape(publication.venue)}`))}`;
   if (path === '/contact') return `<p>${link('mailto:anormalm@outlook.com', 'Email Lifan: anormalm@outlook.com')}</p>`;
   if (path === '/lab') return '<p>Explore Hamiltonian flow, cursor vector fields, Kalman tracking, and other interactive systems. Enable JavaScript to use the controls.</p>';
   if (path === '/privacy') return '<p>Visit counts retain only the UTC day, country code, broad 30° map region, and count for 90 days. Global Privacy Control and Do Not Track disable counting. Optional city lookup runs only after you request it; automatic country-based language selection is described on this page.</p>';

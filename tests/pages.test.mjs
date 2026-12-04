@@ -4,9 +4,25 @@ import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { PAGES, SITE_URL, canonicalUrl } from '../src/data/pages.js';
 import { CURRENT_PROFILE } from '../src/data/profile.js';
+import { projects, researchProjects } from '../src/data/portfolio.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, dist), 'utf8');
+
+test('CV research uses the named project catalog, including current benchmarks and research systems', async () => {
+  assert.deepEqual(researchProjects.map(project => project.title), [
+    'MisGraph', 'shuorenhua Bench', 'Pink Elephant', 'AGEA', 'C-OS', 'CIRT', 'Linguine', 'Lie Group Trajectory Encoder',
+  ]);
+  const html = await read('cv/index.html');
+  assert.match(html, /<section id="research">/);
+  for (const project of researchProjects) {
+    assert.ok(projects.includes(project), 'Research must share project objects with the index');
+    assert.ok(html.includes(project.title), project.title);
+    assert.ok(html.includes(`href="${project.live || project.link}"`), project.title);
+    assert.ok(html.includes(project.status), project.title);
+  }
+  assert.equal(projects.find(project => project.title === 'shuorenhua Bench').status, 'v0.5 · Study infrastructure');
+});
 
 test('current SMART affiliation and procedural-agent focus ship in crawlable pages and metadata', async () => {
   const home = await read('index.html');

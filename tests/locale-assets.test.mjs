@@ -14,6 +14,7 @@ const required = [
   'I’m a Computer Engineering student at NUS in Singapore.',
   'I’m currently affiliated with SMART, working on procedural agents for task execution.',
   'Current affiliation',
+  'v0.5 · Study infrastructure',
   'Procedural agents for task execution',
   'procedural agents',
   'My research also spans graph intelligence, grounded language models, edge AI, and distributed systems.',

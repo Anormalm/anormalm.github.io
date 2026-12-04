@@ -1,6 +1,7 @@
 export const projects = [
   {
     title: 'MisGraph',
+    research: true,
     category: 'Research',
     categoryZh: '研究',
     status: 'Published',
@@ -15,11 +16,12 @@ export const projects = [
   },
   {
     title: 'shuorenhua Bench',
+    research: true,
     titleZh: 'shuorenhua 评测基准',
     category: 'Evaluation',
     categoryZh: '模型评测',
-    status: 'v0.2 alpha',
-    statusZh: 'v0.2 内测版',
+    status: 'v0.5 · Study infrastructure',
+    statusZh: 'v0.5 · 研究基础设施',
     description:
       'A context- and population-conditioned benchmark for naturalness, direct usability, revision burden, and semantic preservation in model-generated Chinese text.',
     descriptionZh: '一个面向模型生成中文的评测基准，从自然度、直接可用性、修改成本和语义保真度等维度进行人群与语境条件化评估。',
@@ -31,6 +33,7 @@ export const projects = [
   },
   {
     title: 'Pink Elephant',
+    research: true,
     category: 'AI Safety',
     categoryZh: 'AI 安全',
     status: 'Research harness',
@@ -45,6 +48,7 @@ export const projects = [
   },
   {
     title: 'AGEA',
+    research: true,
     category: 'Research',
     categoryZh: '研究',
     status: 'Research study',
@@ -58,6 +62,7 @@ export const projects = [
   },
   {
     title: 'C-OS',
+    research: true,
     category: 'AI Systems',
     categoryZh: 'AI 系统',
     status: 'v0.1',
@@ -70,6 +75,7 @@ export const projects = [
   },
   {
     title: 'CIRT',
+    research: true,
     category: 'Architecture',
     categoryZh: '模型架构',
     status: 'Research code',
@@ -83,6 +89,7 @@ export const projects = [
   },
   {
     title: 'Linguine',
+    research: true,
     category: 'Programming Languages',
     categoryZh: '编程语言',
     status: 'Published',
@@ -123,6 +130,7 @@ export const projects = [
   },
   {
     title: 'Lie Group Trajectory Encoder',
+    research: true,
     titleZh: '李群轨迹编码器',
     category: 'Geometric ML',
     categoryZh: '几何机器学习',
@@ -151,6 +159,9 @@ export const projects = [
     live: 'https://anormalm.com/recursive-web',
   },
 ];
+
+// Keep the CV's research entries aligned with the full project index.
+export const researchProjects = projects.filter((project) => project.research);
 
 export const writings = [
   {

@@ -27,7 +27,7 @@ export const PAGES = {
   },
   '/cv': {
     title: 'CV | Lifan Hu', titleZh: '履历｜胡立凡', heading: 'Hu Lifan',
-    description: 'Lifan Hu’s current SMART affiliation, procedural-agent research, publications, education, and engineering experience. The downloadable CV is being updated.',
+    description: 'Lifan Hu’s SMART affiliation, procedural-agent focus, research projects including MisGraph, shuorenhua Bench and Pink Elephant, publications, education, and engineering experience.',
   },
   '/contact': {
     title: 'Contact | Lifan Hu', titleZh: '联系｜胡立凡', heading: 'Let’s compare notes.',
