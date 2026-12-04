@@ -6,6 +6,7 @@ import AmbientField from './components/AmbientField';
 import DebugHud from './components/DebugHud';
 import SignalCursor from './components/SignalCursor';
 import RouteSignal from './components/RouteSignal';
+import RouteScroll from './components/RouteScroll';
 import CommandPalette from './components/CommandPalette';
 import Home from './pages/Home';
 import PageMetadata from './components/PageMetadata';
@@ -79,10 +80,6 @@ function AppShell() {
   }, [glitchMode]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [location.pathname, reduceMotion]);
-
-  useEffect(() => {
     const buffer = [];
     const normalize = (key) => {
       const normalizedKey = key.toLowerCase();
@@ -145,6 +142,7 @@ function AppShell() {
               <Route path="/writings/*" element={<Navigate to="/writings" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <RouteScroll pathname={location.pathname} hash={location.hash} />
           </Suspense>
         </Motion.main>
       </AnimatePresence>

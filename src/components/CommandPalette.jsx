@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion as Motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowRight, FiCommand, FiCornerDownLeft, FiSearch, FiX } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
+import { keepItemVisible } from '../lib/browserInteractions';
 
 const NAV_COMMANDS = [
   ['Home', '首页', '/', 'home start'],
@@ -22,6 +24,9 @@ const CommandPalette = ({ onToggleGlitch }) => {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const listRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   const commands = useMemo(() => [
     ...NAV_COMMANDS.map(([label, labelZh, path, keywords]) => ({
@@ -58,10 +63,7 @@ const CommandPalette = ({ onToggleGlitch }) => {
       label: isChinese ? '定位当前配乐' : 'Find the current soundtrack',
       meta: 'Ravel / Gaspard de la Nuit',
       keywords: 'ravel music soundtrack gaspard',
-      run: () => {
-        navigate('/');
-        window.setTimeout(() => document.getElementById('now-playing')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 700);
-      },
+      run: () => navigate('/#now-playing'),
     },
     {
       id: 'glitch',
@@ -86,6 +88,7 @@ const CommandPalette = ({ onToggleGlitch }) => {
 
   useEffect(() => {
     const onKeyDown = (event) => {
+      if (document.querySelector('dialog[open]') && !dialogRef.current?.open) return;
       const target = event.target;
       const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable;
       const isShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
@@ -94,8 +97,6 @@ const CommandPalette = ({ onToggleGlitch }) => {
       if (isShortcut || isSlash) {
         event.preventDefault();
         setOpen((current) => !current);
-      } else if (event.key === 'Escape') {
-        setOpen(false);
       }
     };
 
@@ -109,19 +110,31 @@ const CommandPalette = ({ onToggleGlitch }) => {
   }, []);
 
   useEffect(() => {
-    if (!open) return undefined;
+    const dialog = dialogRef.current;
+    if (!open) {
+      if (dialog.open) dialog.close();
+      return undefined;
+    }
     setQuery('');
     setActiveIndex(0);
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
+    if (!dialog.open) dialog.showModal();
+    const frame = window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (dialog.open) dialog.close();
+    };
   }, [open]);
 
-  useEffect(() => setActiveIndex(0), [query]);
+  useEffect(() => {
+    if (open) keepItemVisible(listRef.current, listRef.current?.children[activeIndex]);
+  }, [open, activeIndex, normalizedQuery]);
 
   const execute = (command) => {
     if (!command) return;
-    command.run();
+    // Release this modal before a command opens another one (the language picker).
+    dialogRef.current?.close();
     setOpen(false);
+    command.run();
   };
 
   const onInputKeyDown = (event) => {
@@ -139,27 +152,30 @@ const CommandPalette = ({ onToggleGlitch }) => {
     }
   };
 
-  return (
-    <AnimatePresence>
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      className="command-backdrop"
+      aria-label={isChinese ? '命令面板' : 'Command palette'}
+      onCancel={(event) => { event.preventDefault(); setOpen(false); }}
+      onClose={() => setOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const controls = [...event.currentTarget.querySelectorAll('button:not([tabindex="-1"]), input')];
+        const index = controls.indexOf(document.activeElement);
+        event.preventDefault();
+        controls[(index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length]?.focus({ preventScroll: true });
+      }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) setOpen(false);
+      }}
+    >
       {open && (
-        <Motion.div
-          className="command-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setOpen(false);
-          }}
-        >
           <Motion.section
-            role="dialog"
-            aria-modal="true"
-            aria-label={isChinese ? '命令面板' : 'Command palette'}
             className="command-palette"
-            initial={{ opacity: 0, y: -18, scale: 0.96 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -18, scale: reduceMotion ? 1 : 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="command-header">
               <FiCommand aria-hidden="true" />
@@ -171,22 +187,31 @@ const CommandPalette = ({ onToggleGlitch }) => {
               <input
                 ref={inputRef}
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }}
                 onKeyDown={onInputKeyDown}
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="true"
+                aria-controls="command-results"
+                aria-activedescendant={visibleCommands[activeIndex] ? `command-option-${activeIndex}` : undefined}
                 placeholder={isChinese ? '输入命令…' : 'Type a command…'}
                 aria-label={isChinese ? '搜索命令' : 'Search commands'}
               />
               <kbd>ESC</kbd>
             </label>
-            <div className="command-list" role="listbox">
+            <div ref={listRef} id="command-results" className="command-list" role="listbox" aria-label={isChinese ? '命令面板' : 'Command palette'}>
               {visibleCommands.map((command, index) => (
                 <button
                   key={command.id}
                   type="button"
                   role="option"
+                  id={`command-option-${index}`}
+                  tabIndex={-1}
                   aria-selected={index === activeIndex}
                   className={index === activeIndex ? 'is-active' : ''}
-                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseMove={(event) => {
+                    if (event.movementX || event.movementY) setActiveIndex(index);
+                  }}
                   onClick={() => execute(command)}
                 >
                   <span><strong>{command.label}</strong><small>{command.meta}</small></span>
@@ -197,9 +222,8 @@ const CommandPalette = ({ onToggleGlitch }) => {
             </div>
             <div className="command-footer"><span>↑↓ {isChinese ? '选择' : 'select'}</span><span>↵ {isChinese ? '打开' : 'open'}</span><span>/ {isChinese ? '再次唤醒' : 'to wake'}</span></div>
           </Motion.section>
-        </Motion.div>
       )}
-    </AnimatePresence>
+    </dialog>, document.body,
   );
 };
 

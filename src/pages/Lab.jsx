@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { FiRefreshCw } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
+import { resizeCanvas } from '../lib/browserInteractions';
 
 const EXPERIMENTS = [
   {
@@ -167,21 +168,19 @@ const Lab = () => {
 
     if (reducedMotion) setStatusMessage(isChinese ? '已启用减少动态效果模式。' : 'Reduced-motion mode active.');
     let running = true;
-    const dpr = window.devicePixelRatio || 1;
+    let dpr = window.devicePixelRatio || 1;
     const parent = canvas.parentElement;
     if (!parent) return undefined;
 
     window.__labRenderMode = 'canvas';
 
     const resize = () => {
-      const { width, height } = parent.getBoundingClientRect();
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      dpr = resizeCanvas(canvas, parent.getBoundingClientRect(), window.devicePixelRatio);
     };
     resize();
     window.addEventListener('resize', resize);
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(parent);
 
     const stop = () => {
       running = false;
@@ -861,6 +860,7 @@ const Lab = () => {
       stop();
       disposeExperiment();
       window.removeEventListener('resize', resize);
+      resizeObserver.disconnect();
     };
   }, [activeId, isChinese, params, supportsCanvas, reducedMotion]);
 

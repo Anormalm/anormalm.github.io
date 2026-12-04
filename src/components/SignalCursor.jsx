@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FiArrowUpRight, FiMapPin, FiMove } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
+import { cursorIsPositioned } from '../lib/browserInteractions';
 
 const MODE_COPY = {
   default: ['', ''],
@@ -19,50 +21,68 @@ const SignalCursor = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const finePointer = window.matchMedia('(pointer: fine)');
-    if (!finePointer.matches) return undefined;
-
-    document.body.classList.add('signal-cursor-enabled');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     let frame = 0;
     let nextX = 0;
     let nextY = 0;
 
     const updatePosition = () => {
-      if (cursorRef.current) cursorRef.current.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`;
+      const cursor = cursorRef.current;
+      if (cursor) cursor.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`;
+      // Keep the native pointer if layout ever moves the replacement off target.
+      setVisible(cursorIsPositioned(cursor, nextX, nextY, window));
       frame = 0;
     };
 
+    const hide = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      setVisible(false);
+    };
+
     const onPointerMove = (event) => {
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (!finePointer.matches || event.pointerType !== 'mouse' || document.hidden
+        || document.querySelector('dialog[open]')
+        || target?.closest?.('input, textarea, select, [contenteditable="true"]')) {
+        hide();
+        return;
+      }
       nextX = event.clientX;
       nextY = event.clientY;
       if (!frame) frame = window.requestAnimationFrame(updatePosition);
-      setVisible(true);
 
-      const target = document.elementFromPoint(event.clientX, event.clientY);
       const cursorTarget = target?.closest?.('[data-cursor]');
       const nextMode = cursorTarget?.dataset.cursor || (target?.closest?.('a, button') ? 'open' : 'default');
       setMode((current) => (current === nextMode ? current : nextMode));
     };
 
-    const onPointerLeave = () => setVisible(false);
-    const onPointerEnter = () => setVisible(true);
-
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.documentElement.addEventListener('mouseleave', onPointerLeave);
-    document.documentElement.addEventListener('mouseenter', onPointerEnter);
+    document.documentElement.addEventListener('mouseleave', hide);
+    window.addEventListener('blur', hide);
+    window.addEventListener('resize', hide);
+    document.addEventListener('visibilitychange', hide);
+    finePointer.addEventListener('change', hide);
 
     return () => {
-      document.body.classList.remove('signal-cursor-enabled');
       window.removeEventListener('pointermove', onPointerMove);
-      document.documentElement.removeEventListener('mouseleave', onPointerLeave);
-      document.documentElement.removeEventListener('mouseenter', onPointerEnter);
+      document.documentElement.removeEventListener('mouseleave', hide);
+      window.removeEventListener('blur', hide);
+      window.removeEventListener('resize', hide);
+      document.removeEventListener('visibilitychange', hide);
+      finePointer.removeEventListener('change', hide);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle('signal-cursor-enabled', visible);
+    return () => document.body.classList.remove('signal-cursor-enabled');
+  }, [visible]);
+
   const copy = MODE_COPY[mode] || MODE_COPY.default;
 
-  return (
+  return createPortal(
     <div
       ref={cursorRef}
       className={`signal-cursor signal-cursor-${mode} ${visible ? 'is-visible' : ''}`}
@@ -74,7 +94,7 @@ const SignalCursor = () => {
         {(mode === 'open' || mode === 'read') && <FiArrowUpRight />}
       </span>
       {copy[0] && <small>{copy[isChinese ? 1 : 0]}</small>}
-    </div>
+    </div>, document.body,
   );
 };
 
