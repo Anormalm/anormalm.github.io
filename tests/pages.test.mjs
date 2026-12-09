@@ -31,7 +31,7 @@ test('current SMART affiliation and procedural-agent focus ship in crawlable pag
     assert.ok(html.includes(CURRENT_PROFILE.affiliationName));
     assert.match(html, /procedural[- ]agent/i);
   }
-  assert.ok(home.includes(`Current signal: ${CURRENT_PROFILE.focus}`));
+  assert.ok(home.includes(CURRENT_PROFILE.research));
   assert.ok(cv.includes(`href="${CURRENT_PROFILE.affiliationUrl}"`));
   assert.match(cv, /Current affiliation/);
   assert.match(cv, /TikTok · BRIC/);

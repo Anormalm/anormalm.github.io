@@ -947,41 +947,16 @@ const Lab = () => {
   return (
     <div className="lab-page min-h-screen">
       <section className="lab-section section">
-        <div className="lab-ambient lab-ambient-one" aria-hidden="true" />
-        <div className="lab-ambient lab-ambient-two" aria-hidden="true" />
-
         <header className="lab-masthead">
-          <Motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="lab-live-label"><span className="live-dot" /> {isChinese ? '交互游乐场 / 06' : 'Interactive playground / 06'}</div>
-            <h1 className="lab-display-title">LAB<span>.exe</span></h1>
-          </Motion.div>
-
-          <Motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lab-masthead-side"
-          >
+          <h1 className="lab-display-title">{isChinese ? '实验室' : 'Lab'}</h1>
+          <div className="lab-masthead-side">
             <p>{isChinese ? '移动它，调节它，玩坏它。' : 'Move it. Tune it. Break it.'}</p>
-          </Motion.div>
+          </div>
         </header>
 
-        <div className="lab-signal-strip" aria-hidden="true">
-          <span>{isChinese ? '实时动力学' : 'REAL-TIME DYNAMICS'}</span><i /><span>{isChinese ? '指针响应' : 'POINTER REACTIVE'}</span><i /><span>{isChinese ? '参数实验' : 'PARAMETRIC PLAY'}</span>
-        </div>
-
-        <Motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.22, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="lab-console"
-        >
+        <div className="lab-console">
           <div className="lab-experiment-rail" role="tablist" aria-label="Lab experiments">
-            {EXPERIMENTS.map((experiment, index) => {
+            {EXPERIMENTS.map((experiment) => {
               const isActive = experiment.id === activeId;
               return (
                 <button
@@ -995,12 +970,10 @@ const Lab = () => {
                   }}
                   className={`lab-experiment-tab ${isActive ? 'is-active' : ''}`}
                 >
-                  <span className="lab-experiment-index">0{index + 1}</span>
                   <span className="lab-experiment-copy">
                     <strong>{isChinese ? experiment.titleZh : experiment.title}</strong>
                     <small>{isChinese ? experiment.mathZh : experiment.math}</small>
                   </span>
-                  <span className="lab-experiment-state">{isChinese ? (isActive ? '运行中' : '载入') : (isActive ? 'Live' : 'Load')}</span>
                 </button>
               );
             })}
@@ -1008,21 +981,8 @@ const Lab = () => {
 
           <div className="lab-workbench">
             <div className="lab-visual-stage">
-              <div className="lab-screen-bar">
-                <span><i className="status-pulse" /> {isChinese ? '信号在线' : 'Signal online'}</span>
-                <span>{isChinese ? '画布 / 实时' : 'Canvas / live'}</span>
-              </div>
-
               <div className="lab-canvas-viewport" data-cursor="pull">
                 <canvas ref={canvasRef} />
-                <span className="lab-corner lab-corner-tl" aria-hidden="true" />
-                <span className="lab-corner lab-corner-tr" aria-hidden="true" />
-                <span className="lab-corner lab-corner-bl" aria-hidden="true" />
-                <span className="lab-corner lab-corner-br" aria-hidden="true" />
-                <span className="lab-axis lab-axis-x" aria-hidden="true">X / 1.000</span>
-                <span className="lab-axis lab-axis-y" aria-hidden="true">Y / 1.000</span>
-                <span className="lab-scan-line" aria-hidden="true" />
-                <span className="lab-reticle" aria-hidden="true"><i /><i /></span>
 
                 <AnimatePresence>
                   {statusMessage && (
@@ -1056,18 +1016,14 @@ const Lab = () => {
             </div>
 
             <aside className="lab-control-dock" aria-label={isChinese ? `${current?.titleZh}控制项` : `${t(current?.title)} controls`}>
-              <div className="lab-control-heading">
-                <span>{isChinese ? '调节信号' : 'Tune signal'}</span>
-                <strong>{isChinese ? '控制' : 'CTRL'}</strong>
-              </div>
+              <h2 className="lab-control-heading">{isChinese ? '控制项' : 'Controls'}</h2>
 
               <div className="lab-control-list">
-                {activeControls.map((control, index) => {
+                {activeControls.map((control) => {
                   const value = params[control.group][control.key];
                   const progress = ((value - control.min) / (control.max - control.min)) * 100;
                   return (
                     <label key={control.key} className="lab-control">
-                      <span className="lab-control-index">0{index + 1}</span>
                       <span className="lab-control-name">{control.label}</span>
                       <output>{value}</output>
                       <input
@@ -1091,7 +1047,7 @@ const Lab = () => {
               </button>
             </aside>
           </div>
-        </Motion.div>
+        </div>
       </section>
     </div>
   );

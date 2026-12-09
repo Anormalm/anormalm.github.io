@@ -36,14 +36,23 @@ tests verify direct route serving, metadata, sitemap destinations, 404 behavior,
 and the absence of downloadable CV PDFs.
 
 Interaction regression tests cover canvas pixel-ratio resets, command-list scrolling,
-hash navigation, cursor positioning safety, and the overlay CSS contract. Before
+hash navigation, pointer positioning utilities, and the overlay CSS contract. Before
 publishing UI changes, also check in a browser: the cursor before/after scrolling
 and inside dialogs; `/`, arrow keys, Tab, Escape, and the language-picker command;
 direct `/#selected-work` visits and reloads; and Lab resizing on a high-DPI display.
-The command palette uses a native modal dialog for focus containment. The normal
-pointer remains available until its replacement is positioned, and in native dialogs.
+The command palette uses a native modal dialog for focus containment. The site uses the native pointer, including inside native dialogs.
 
 The site is built with React, Vite, Tailwind CSS, and Framer Motion. Pushes to `main` are deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
+
+## Presentation
+
+The portfolio follows the [LLM UI Smells guide](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb):
+plain navigation, immediately readable copy, project and writing lists, and a flat
+blue palette. `src/styles/portfolio.css` contains the shared presentation rules.
+Automatic backdrop effects, custom cursors, decorative status indicators, and
+numbered navigation are not mounted. The Geo games and Lab simulations retain
+their controls, feedback, and meaningful motion. New interface strings belong in
+all 32 locale catalogs.
 
 ## Visitor counts
 

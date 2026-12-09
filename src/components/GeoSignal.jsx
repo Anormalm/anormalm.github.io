@@ -206,24 +206,17 @@ const GeoSignal = () => {
   return (
     <section className="geo-section" aria-labelledby="geo-title">
       <div className="section geo-inner">
-        <Motion.header
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
-          className="geo-heading"
-        >
+        <header className="geo-heading">
           <div>
-            <div className="eyebrow">{isChinese ? '支线任务 / 世界游戏' : 'Side quest / world games'}</div>
             <h2 id="geo-title">{isMultilingual ? 'I read the world.' : isChinese ? <>读懂这个<br /><em>世界。</em></> : <>I read the<br /><em>world.</em></>}</h2>
           </div>
 
-          <div className="geo-rank-stamp" aria-label={isChinese ? '多个赛季达到 GeoGuessr Master II' : 'GeoGuessr Master II for multiple seasons'}>
+          <p className="geo-rank" aria-label={isChinese ? 'GeoGuessr Champion，全球第 456 名' : 'GeoGuessr Champion, world rank #456'}>
             <span>GeoGuessr</span>
-            <strong>Master II</strong>
-            <small>{isChinese ? '多个赛季' : 'Multiple seasons'}</small>
-          </div>
-        </Motion.header>
+            <strong>Champion</strong>
+            <small>{isChinese ? '全球第 456 名' : 'World #456'}</small>
+          </p>
+        </header>
 
         <div className="geo-mode-switch" role="tablist" aria-label={isChinese ? '选择世界游戏' : 'Choose a world game'}>
           <button
@@ -260,7 +253,7 @@ const GeoSignal = () => {
             >
               <div className="geo-radar">
                 <div className="geo-radar-topline">
-                  <span><i /> {isChinese ? '城市雷达' : 'CITY RADAR'}</span>
+                  <span>{isChinese ? '城市雷达' : 'CITY RADAR'}</span>
                   <span>{isChinese ? '第' : 'ROUND'} {String(roundIndex + 1).padStart(2, '0')} / {cityRounds.length}</span>
                   <FiCompass aria-hidden="true" />
                 </div>
@@ -287,7 +280,6 @@ const GeoSignal = () => {
                   <span className="geo-crosshair geo-crosshair-x" aria-hidden="true" />
                   <span className="geo-crosshair geo-crosshair-y" aria-hidden="true" />
                   <span className="geo-north" aria-hidden="true">N</span>
-                  <span className="geo-sweep" aria-hidden="true" />
 
                   {guess && (
                     <svg className="geo-guess-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -454,15 +446,12 @@ const GeoSignal = () => {
             >
               <div className="language-stage">
                 <div className="geo-radar-topline">
-                  <span><i /> {isChinese ? '语言信号' : 'LANGUAGE SIGNAL'}</span>
+                  <span>{isChinese ? '语言信号' : 'LANGUAGE SIGNAL'}</span>
                   <span>{isChinese ? '第' : 'ROUND'} {String(languageIndex + 1).padStart(2, '0')} / {languageRounds.length}</span>
                   <FiMessageCircle aria-hidden="true" />
                 </div>
 
                 <div className="language-sample-stage">
-                  <div className="language-wave" aria-hidden="true">
-                    {Array.from({ length: 18 }, (_, index) => <i key={index} />)}
-                  </div>
                   <span>{isChinese ? '收到短句 / 火车站' : 'Incoming phrase / train station'}</span>
                   <AnimatePresence mode="wait">
                     <Motion.blockquote
@@ -475,11 +464,9 @@ const GeoSignal = () => {
                       {currentLanguage.sample}
                     </Motion.blockquote>
                   </AnimatePresence>
-                  <small>{isChinese ? '同一个意思，不同的信号。' : 'Same meaning. Different signal.'}</small>
                 </div>
 
                 <div className="language-readout">
-                  <span>{isChinese ? 'Unicode 传输' : 'Unicode feed'}</span>
                   <span>{languageChoice ? (isChinese ? '信号已识别' : 'Signal resolved') : (isChinese ? '等待匹配' : 'Awaiting match')}</span>
                   <strong>{languageChoice ? languageName(currentLanguage.answer) : (isChinese ? '准备' : 'READY')}</strong>
                 </div>

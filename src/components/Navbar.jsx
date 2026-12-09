@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { FiGlobe, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import LanguagePicker from './LanguagePicker';
 import { useLanguage } from '../context/LanguageContext';
@@ -27,6 +26,7 @@ const Navbar = () => {
     }
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -38,21 +38,38 @@ const Navbar = () => {
     }
   }, [darkMode]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.key]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
   return (
     <nav className="site-nav sticky top-0 z-50 border-b border-[var(--line)]">
+      <a className="skip-link" href="#main-content">{isChinese ? '跳至内容' : 'Skip to content'}</a>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-3.5 md:px-10 xl:px-14">
         <Link
           to="/"
-          className="group navbar-mark-only"
+          className="navbar-brand"
           aria-label={isChinese ? '胡立凡首页' : 'Lifan Hu home'}
           title={isChinese ? '按 / 打开命令面板' : t('Press / for commands')}
         >
           <div className="brand-mark" aria-hidden="true">
             <span className="brand-mark-core" />
           </div>
+          <span className="navbar-brand-name" translate="no">{isChinese ? '胡立凡' : 'Lifan Hu'}</span>
         </Link>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button type="button" onClick={openLanguages} className="language-toggle" aria-haspopup="dialog" aria-label={isChinese ? '选择语言' : 'Choose a language'}>
             <FiGlobe aria-hidden="true" /> <span translate="no">{languageLabel}</span>
           </button>
@@ -65,24 +82,25 @@ const Navbar = () => {
             {darkMode ? <FiSun /> : <FiMoon />}
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMenuOpen((previous) => !previous)}
             className="icon-button"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map(([label, labelZh, path], index) => {
+        <div className="hidden items-center gap-1 lg:flex">
+          {NAV_ITEMS.map(([label, labelZh, path]) => {
             const isActive = path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
             return (
-              <Link key={path} to={path} className={`nav-link ${isActive ? 'nav-link-active' : ''}`}>
-                <span className="nav-index">0{index + 1}</span>
+              <Link key={path} to={path} aria-current={isActive ? 'page' : undefined} className={`nav-link ${isActive ? 'nav-link-active' : ''}`}>
                 {isChinese ? labelZh : label}
-                {isActive && <Motion.span layoutId="active-nav" className="nav-active-line" />}
+                {isActive && <span className="nav-active-line" aria-hidden="true" />}
               </Link>
             );
           })}
@@ -100,34 +118,29 @@ const Navbar = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <Motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mobile-nav-wrap md:hidden"
-          >
-            <div className="grid grid-cols-2 gap-2 px-5 pb-6 pt-4">
-              {NAV_ITEMS.map(([label, labelZh, path], index) => {
-                const isActive = path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
-                return (
-                  <Link
-                    key={path}
-                    to={path}
-                    onClick={() => setMenuOpen(false)}
-                    className={`mobile-nav-link ${isActive ? 'mobile-nav-link-active' : ''}`}
-                  >
-                    <span>0{index + 1}</span>
-                    {isChinese ? labelZh : label}
-                  </Link>
-                );
-              })}
-            </div>
-          </Motion.div>
-        )}
-      </AnimatePresence>
+      {menuOpen && (
+        <div
+          id="mobile-navigation"
+          className="mobile-nav-wrap lg:hidden"
+        >
+          <div className="grid grid-cols-2 gap-2 px-5 pb-6 pt-4">
+            {NAV_ITEMS.map(([label, labelZh, path]) => {
+              const isActive = path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+              return (
+                <Link
+                  key={path}
+                  to={path}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`mobile-nav-link ${isActive ? 'mobile-nav-link-active' : ''}`}
+                >
+                  {isChinese ? labelZh : label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <LanguagePicker />
     </nav>
   );

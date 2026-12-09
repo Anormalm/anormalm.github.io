@@ -176,7 +176,6 @@ const CV = () => {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               </AnimatePresence>
-              <span className="cv-photo-label">{isChinese ? '现场记录' : 'Field notes'}</span>
               <div className="cv-photo-controls" aria-label={isChinese ? '照片档案控制项' : 'Photo archive controls'}>
                 <button
                   type="button"
@@ -199,7 +198,7 @@ const CV = () => {
             <figcaption className="cv-photo-caption">
               <strong className="cv-photo-title" aria-live="polite">{t(photo.caption)}</strong>
               <div className="cv-photo-meta">
-                <span>{photo.context && <>{t(photo.context)} · </>}{isChinese ? '档案' : 'LOG'} {String(activePhoto + 1).padStart(2, '0')} / {String(CV_PHOTOS.length).padStart(2, '0')}</span>
+                <span>{photo.context && <>{t(photo.context)} · </>}{String(activePhoto + 1).padStart(2, '0')} / {String(CV_PHOTOS.length).padStart(2, '0')}</span>
                 <span className="cv-photo-dots" aria-label={isChinese ? '照片索引' : 'Photo index'}>
                   {CV_PHOTOS.map((item, index) => (
                     <button
@@ -269,12 +268,8 @@ const CV = () => {
           <section id="research" aria-labelledby="research-heading" className="tech-panel rounded-3xl p-6 md:p-7 lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 id="research-heading" className="eyebrow">{isChinese ? '研究项目' : 'Selected research'}</h2>
-              <Link to="/projects" className="text-sm text-[var(--accent)] hover:underline">{isChinese ? '查看完整索引' : 'See the full index'}</Link>
+              <Link to="/projects" className="text-sm text-[var(--accent)] hover:underline">{isChinese ? '全部项目' : 'All projects'}</Link>
             </div>
-            <p className="mt-5 border-l-2 border-[var(--accent)] pl-4 text-base leading-7">
-              <span className="block text-sm text-[var(--muted)]">{isChinese ? '当前信号' : 'Current signal'}</span>
-              <strong className="font-medium">{isChinese ? CURRENT_PROFILE.researchZh : CURRENT_PROFILE.research}</strong>
-            </p>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {researchProjects.map((project) => {
                 const title = isChinese && project.titleZh ? project.titleZh : project.title;
