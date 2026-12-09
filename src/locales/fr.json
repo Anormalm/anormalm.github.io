@@ -808,5 +808,9 @@
   "More about me": "En savoir plus sur moi",
   "All projects": "Tous les projets",
   "Controls": "Réglages",
-  "I build and code whenever I want to.": "Je construis et je code quand j’en ai envie."
+  "I build and code whenever I want to.": "Je construis et je code quand j’en ai envie.",
+  "I reached Champion in GeoGuessr (world rank #456); road markings and utility poles have become a suspiciously useful hobby.": "J’ai atteint Champion dans GeoGuessr (#456 mondial) ; les marquages routiers et les poteaux électriques sont devenus un loisir étrangement utile.",
+  "GeoGuessr Champion, world rank #456": "GeoGuessr Champion · #456 mondial",
+  "Champion": "Champion",
+  "World #456": "#456 mondial"
 }

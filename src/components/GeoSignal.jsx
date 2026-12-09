@@ -211,10 +211,10 @@ const GeoSignal = () => {
             <h2 id="geo-title">{isMultilingual ? 'I read the world.' : isChinese ? <>读懂这个<br /><em>世界。</em></> : <>I read the<br /><em>world.</em></>}</h2>
           </div>
 
-          <p className="geo-rank" aria-label={isChinese ? '多个赛季达到 GeoGuessr Master II' : 'GeoGuessr Master II for multiple seasons'}>
+          <p className="geo-rank" aria-label={isChinese ? 'GeoGuessr Champion，全球第 456 名' : 'GeoGuessr Champion, world rank #456'}>
             <span>GeoGuessr</span>
-            <strong>Master II</strong>
-            <small>{isChinese ? '多个赛季' : 'Multiple seasons'}</small>
+            <strong>Champion</strong>
+            <small>{isChinese ? '全球第 456 名' : 'World #456'}</small>
           </p>
         </header>
 

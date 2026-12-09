@@ -808,5 +808,9 @@
   "More about me": "私について詳しく",
   "All projects": "すべてのプロジェクト",
   "Controls": "操作設定",
-  "I build and code whenever I want to.": "つくりたいときに、つくってコードを書く。"
+  "I build and code whenever I want to.": "つくりたいときに、つくってコードを書く。",
+  "I reached Champion in GeoGuessr (world rank #456); road markings and utility poles have become a suspiciously useful hobby.": "GeoGuessrでChampionに到達しました（世界456位）。道路の標示や電柱を見る趣味が、妙に役立つようになっています。",
+  "GeoGuessr Champion, world rank #456": "GeoGuessr Champion · 世界456位",
+  "Champion": "Champion",
+  "World #456": "世界456位"
 }
