@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { PAGES, NOT_FOUND, SITE_URL, canonicalUrl } from '../src/data/pages.js';
 import { projects, publications, researchProjects, writings } from '../src/data/portfolio.js';
 import { CURRENT_PROFILE } from '../src/data/profile.js';
+import { MISGRAPH_MIGRATION_READY } from '../src/data/misgraph.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const template = await readFile(new URL('index.html', dist), 'utf8');
@@ -53,6 +54,6 @@ await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap
 const researchFiles = (await readdir(new URL('misgraph/', dist))).filter((name) => name.endsWith('.html'));
 const urls = [
   ...Object.entries(PAGES).filter(([, page]) => !page.noindex).map(([path]) => canonicalUrl(path)),
-  ...researchFiles.map((name) => `${SITE_URL}/misgraph/${name === 'index.html' ? '' : name}`),
+  ...(MISGRAPH_MIGRATION_READY ? [] : researchFiles.map((name) => `${SITE_URL}/misgraph/${name === 'index.html' ? '' : name}`)),
 ];
 await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);

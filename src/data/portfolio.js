@@ -1,3 +1,5 @@
+import { MISGRAPH_URL } from './misgraph.js';
+
 export const projects = [
   {
     title: 'MisGraph',
@@ -11,7 +13,7 @@ export const projects = [
     tags: ['Graph learning', 'LLM evaluation', 'Reproducibility'],
     tagsZh: ['图学习', '大模型评测', '可复现性'],
     link: 'https://github.com/Anormalm/graph_evidence',
-    live: '/misgraph/',
+    live: MISGRAPH_URL,
     featured: true,
   },
   {
@@ -244,7 +246,7 @@ export const publications = [
   },
   {
     title: 'Graph Evidence Is Not Text Evidence: Serialization Faithfulness as Structural Invariance in Graph-Grounded Language Models',
-    link: '/misgraph/',
+    link: MISGRAPH_URL,
     venue: 'EMNLP 2026 GroundLM Workshop · Archival short paper · Poster',
   },
   {
