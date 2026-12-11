@@ -9,7 +9,7 @@ const template = await readFile(new URL('index.html', dist), 'utf8');
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const link = (href, text) => `<a href="${escape(href)}">${escape(text)}</a>`;
 const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
-const projectList = (items) => list(items.map((project) => `${link(project.live || project.link, project.title)} — ${escape(project.description)}`));
+const projectList = (items) => list(items.map((project) => `${link(project.live || project.link, project.title)} — ${escape(project.description)}${project.additionalLinks?.length ? ` · ${project.additionalLinks.map((item) => link(item.href, item.label)).join(' · ')}` : ''}`));
 
 const contentFor = (path) => {
   if (path === '/') return `<p>I'm Lifan Hu. ${escape(CURRENT_PROFILE.intro)}</p><p>${escape(CURRENT_PROFILE.research)}</p><h2>Selected work</h2>${projectList(projects.filter((project) => project.featured))}`;

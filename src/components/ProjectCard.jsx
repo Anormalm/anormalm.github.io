@@ -1,6 +1,6 @@
 import { useLanguage } from '../context/LanguageContext';
 
-const ProjectCard = ({ title, titleZh, description, descriptionZh, link, live, category, categoryZh, status, statusZh, tags = [], tagsZh, heading = 'h2' }) => {
+const ProjectCard = ({ title, titleZh, description, descriptionZh, link, live, additionalLinks = [], category, categoryZh, status, statusZh, tags = [], tagsZh, heading = 'h2' }) => {
   const { isChinese } = useLanguage();
   const displayTitle = isChinese && titleZh ? titleZh : title;
   const displayDescription = isChinese && descriptionZh ? descriptionZh : description;
@@ -49,6 +49,11 @@ const ProjectCard = ({ title, titleZh, description, descriptionZh, link, live, c
               {isChinese ? '在线' : 'Live'}
             </a>
           )}
+          {additionalLinks.map((item) => (
+            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="text-link">
+              {isChinese && item.labelZh ? item.labelZh : item.label}
+            </a>
+          ))}
         </div>
       </div>
     </article>

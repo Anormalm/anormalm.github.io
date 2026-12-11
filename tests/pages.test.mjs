@@ -12,7 +12,7 @@ const read = (path) => readFile(new URL(path, dist), 'utf8');
 
 test('CV research uses the named project catalog, including current benchmarks and research systems', async () => {
   assert.deepEqual(researchProjects.map(project => project.title), [
-    'MisGraph', 'shuorenhua Bench', 'Pink Elephant', 'AGEA', 'C-OS', 'CIRT', 'Linguine', 'Lie Group Trajectory Encoder',
+    'MisGraph', 'Evidence Audits', 'shuorenhua Bench', 'Pink Elephant', 'AGEA', 'C-OS', 'CIRT', 'Linguine', 'Lie Group Trajectory Encoder',
   ]);
   const html = await read('cv/index.html');
   assert.match(html, /<section id="research">/);

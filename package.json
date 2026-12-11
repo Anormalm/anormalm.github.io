@@ -15,7 +15,8 @@
     "test:languages": "node --test tests/language-suggestion.test.mjs tests/locale-assets.test.mjs",
     "test:visitors": "node --test tests/visitor-counts.test.mjs",
     "test:interactions": "node --test tests/browser-interactions.test.mjs",
-    "test:pages": "node --test tests/pages.test.mjs tests/misgraph-migration.test.mjs"
+    "test:pages": "node --test tests/pages.test.mjs tests/misgraph-migration.test.mjs tests/project-sites.test.mjs",
+    "check:domains": "node scripts/check-project-domains.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.4.11",

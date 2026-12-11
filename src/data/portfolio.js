@@ -1,4 +1,5 @@
 import { MISGRAPH_URL } from './misgraph.js';
+import { projectSiteUrl } from './projectSites.js';
 
 export const projects = [
   {
@@ -15,6 +16,20 @@ export const projects = [
     link: 'https://github.com/Anormalm/graph_evidence',
     live: MISGRAPH_URL,
     featured: true,
+  },
+  {
+    title: 'Evidence Audits',
+    research: true,
+    category: 'Evaluation',
+    categoryZh: '模型评测',
+    status: 'v0.1.0rc1 · Live demo',
+    statusZh: 'v0.1.0rc1 · 在线演示',
+    description: 'Paired authority-cue audits and exact source-dependence references, with an interactive explorer and repeatable model evaluations.',
+    descriptionZh: '配对权威线索审计与来源依赖的精确参考解，配有交互式探索器和可重复的模型评测。',
+    tags: ['Evidence aggregation', 'Model evaluation', 'Reproducibility'],
+    tagsZh: ['证据聚合', '模型评测', '可复现性'],
+    link: 'https://github.com/Anormalm/evidence-audits',
+    live: projectSiteUrl('evidence'),
   },
   {
     title: 'shuorenhua Bench',
@@ -153,12 +168,15 @@ export const projects = [
     status: 'Live',
     statusZh: '在线',
     description:
-      'A browser-based, multi-level ARG with terminal commands, hidden clues, binary hints, and an ASCII-art finale.',
-    descriptionZh: '一个浏览器中的多层 ARG，包含终端命令、隐藏线索、二进制提示与 ASCII 艺术结局。',
+      'Two browser-based mysteries: the original terminal ARG and a bilingual archive game with document puzzles, branching narrative, and locally saved progress.',
+    descriptionZh: '两款浏览器解谜作品：最初的终端 ARG，以及包含文档谜题、分支叙事与本地存档的双语档案馆游戏。',
     tags: ['Interactive fiction', 'JavaScript', 'Puzzle design'],
     tagsZh: ['互动叙事', 'JavaScript', '谜题设计'],
     link: 'https://github.com/Anormalm/recursive-web',
-    live: 'https://anormalm.com/recursive-web',
+    live: projectSiteUrl('recursive'),
+    additionalLinks: [
+      { label: 'Archive game', labelZh: '档案馆篇', href: projectSiteUrl('recursive', 'archive') },
+    ],
   },
 ];
 
