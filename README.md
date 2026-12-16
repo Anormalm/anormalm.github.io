@@ -56,6 +56,8 @@ all 32 locale catalogs.
 
 ## Visitor counts
 
+The homepage’s six-digit pixel counter links to [the visitor dashboard](https://anormalm.com/visitors/). Both show the same rolling 90-day total, which can fall when older days expire. The counter refreshes every minute while visible. Dashes mean no count is available yet.
+
 The dashboard at `/visitors` shows recorded visits by UTC day, 7-day and 30-day totals, a 30-day daily average, country totals over 90 days, and a CSV export. It is also linked from `/node` and the command palette. Like the existing signal archive, it exposes aggregate counts publicly; it is not an authenticated admin page.
 
 The counter records at most one visit per browser per UTC day using a local daily flag and a cross-tab browser lock where supported. Returning on another day counts again. These are approximate browser-day counts, not unique people: privacy opt-outs, blocked storage, browser data deletion, and automated traffic affect the result. `/visitors`, `/node`, and local previews do not send counts. The dashboard's exclusion switch uses the same local privacy preference as `/privacy`.

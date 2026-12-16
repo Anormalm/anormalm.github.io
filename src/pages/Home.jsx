@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { HomeCounter } from '../components/RetroCounter';
 import ProjectCard from '../components/ProjectCard';
 import GeoSignal from '../components/GeoSignal';
 import { projects } from '../data/portfolio';
@@ -67,9 +68,12 @@ const Home = () => {
   return (
     <div className="home-page portfolio-home">
       <section className="section home-intro" aria-labelledby="home-title">
-        <h1 id="home-title" className="home-title">
-          {isChinese ? '我构建会思考、会行动的系统。' : 'I build systems that think and move.'}
-        </h1>
+        <div className="home-heading">
+          <h1 id="home-title" className="home-title">
+            {isChinese ? '我构建会思考、会行动的系统。' : 'I build systems that think and move.'}
+          </h1>
+          <HomeCounter />
+        </div>
         <div className="home-intro-copy">
           <p className="home-name">{isChinese ? '我是胡立凡。' : 'I’m Lifan Hu.'}</p>
           <p>{isChinese ? '我是新加坡国立大学计算机工程专业的学生。' : 'I’m a Computer Engineering student at NUS in Singapore.'}</p>

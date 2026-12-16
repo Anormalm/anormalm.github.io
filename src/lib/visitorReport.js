@@ -25,3 +25,18 @@ export const buildVisitorReport = (archive, now = new Date()) => {
 };
 
 export const visitorReportCsv = (rows) => 'date_utc,counted_visits\r\n' + rows.map(({ day, count }) => `${day},${count}`).join('\r\n') + '\r\n';
+
+// Anchor both displays to the server's UTC day, even if the visitor's clock is wrong.
+export const reportFromArchive = (archive) => {
+  const updated = new Date(archive?.generatedAt);
+  if (!archive?.generatedAt || !Number.isFinite(updated.getTime())) throw new Error('Invalid count timestamp');
+  const report = buildVisitorReport(archive, updated);
+  if (!Number.isSafeInteger(report.total) || (archive.totalSignals != null && archive.totalSignals !== report.total)) {
+    throw new Error('Inconsistent visitor totals');
+  }
+  return { report, updated };
+};
+
+export const counterDigits = (total) => Number.isSafeInteger(total) && total >= 0
+  ? String(total).padStart(6, '0')
+  : '------';

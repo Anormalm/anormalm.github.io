@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { readArchive, recordSignal } from '../worker/signalStore.js';
 import { createVisitorRecorder } from '../src/lib/visitorRecorder.js';
-import { buildVisitorReport, visitorReportCsv } from '../src/lib/visitorReport.js';
+import { buildVisitorReport, visitorReportCsv, counterDigits, reportFromArchive } from '../src/lib/visitorReport.js';
 
 const migration = await readFile(new URL('../drizzle/0000_perfect_triton.sql', import.meta.url), 'utf8');
 const database = () => {
@@ -165,4 +165,29 @@ test('production security policy permits the exact existing visitor service', as
   const connect = html.match(/connect-src ([^;]+);/)[1];
   assert.ok(connect.split(/\s+/).includes('https://anormalm-signal-archive.hulifan55555.chatgpt.site'));
   assert.ok(!connect.includes('*'));
+});
+
+test('the retro counter pads real totals, expands without rollover and never fakes zero', () => {
+  assert.equal(counterDigits(0), '000000');
+  assert.equal(counterDigits(110), '000110');
+  assert.equal(counterDigits(1234567), '1234567');
+  for (const value of [null, undefined, -1, 1.2, '25', NaN, Infinity, 2 ** 53]) {
+    assert.equal(counterDigits(value), '------');
+  }
+});
+
+test('the counter uses the same server-day total as the dashboard, including unknown regions', () => {
+  const archive = {
+    generatedAt: '2026-12-16T00:00:01.000Z',
+    daily: [{ day: '2026-09-17', count: 900 }, { day: '2026-09-18', count: 4 }, { day: '2026-12-16', count: 2 }],
+    points: [{ countryCode: 'XX', count: 6 }],
+    totalSignals: 6,
+  };
+  const { report, updated } = reportFromArchive(archive);
+  assert.equal(updated.toISOString(), archive.generatedAt);
+  assert.equal(counterDigits(report.total), '000006');
+  assert.equal(report.week, 2);
+  assert.throws(() => reportFromArchive({ ...archive, generatedAt: null }), /timestamp/);
+  assert.throws(() => reportFromArchive({ ...archive, daily: [] }), /totals/);
+  assert.throws(() => reportFromArchive({ ...archive, daily: undefined }), /unavailable/);
 });

@@ -1,0 +1,63 @@
+.retro-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  margin-block-start: clamp(1.35rem, 2.5vw, 2.25rem);
+  border-radius: .35rem;
+}
+.retro-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.retro-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ink);
+}
+.retro-case {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #141c22;
+  border-radius: 5px;
+  background: linear-gradient(#58646c, #343e46 18%, #263039 75%, #1a2229);
+  box-shadow: inset 0 1px #89949c, inset 0 -1px #0e161e, 0 2px 3px #00132d29;
+}
+.retro-case::before, .retro-case::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #89969c 40%, #14222b 42% 58%, #73828a 60%);
+  box-shadow: 0 1px #76828a, 0 -1px #0b1017;
+}
+.retro-case::after { transform: rotate(80deg); }
+.retro-glass {
+  display: flex;
+  min-width: 0;
+  padding: 6px 8px;
+  gap: 5px;
+  border-radius: 2px;
+  background: linear-gradient(165deg, #17342a, #061914 50%, #0a2419);
+  box-shadow: inset 0 2px 4px #000d, 0 1px #68737c, 0 -1px #151c21;
+}
+.retro-glass svg { width: 1rem; height: 1.45rem; min-width: 0; }
+.retro-grid { fill: #26533b; opacity: .55; }
+.retro-lit { fill: #98ff9d; filter: drop-shadow(0 0 1.6px #45ff7d91); }
+.retro-caption { display: grid; gap: .12rem; font: 500 .875rem/1.35 var(--font-body); overflow-wrap: anywhere; }
+.retro-caption > :last-child { color: var(--muted); }
+.retro-link:is(:hover, :focus-visible) .retro-caption > :first-child { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.retro-value { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .retro-lit { animation: retro-warmup .22s ease-out; }
+  @keyframes retro-warmup { from { opacity: .3; } to { opacity: 1; } }
+}
+@media (forced-colors: active) {
+  .retro-case { display: none; }
+  .retro-caption .retro-value { position: static; width: auto; height: auto; clip-path: none; font-weight: 700; }
+}
