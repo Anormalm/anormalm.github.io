@@ -161,6 +161,19 @@ export const projects = [
     link: 'https://github.com/Anormalm/LieRL-on-Trajectories',
   },
   {
+    title: 'Benchmark Radar',
+    category: 'Evaluation',
+    categoryZh: '模型评测',
+    status: '2026-12-16',
+    description: 'An independent mirror of Benchmark Radar by Koutian Wu and contributors.',
+    descriptionZh: '由 Koutian Wu 和贡献者开发的 Benchmark Radar 的独立镜像。',
+    link: 'https://github.com/Anormalm/benchmark-radar-site',
+    live: projectSiteUrl('radar'),
+    additionalLinks: projectSiteUrl('radar') === 'https://benchmark-radar.org/' ? [] : [
+      { label: 'benchmark-radar.org', href: 'https://benchmark-radar.org/' },
+    ],
+  },
+  {
     title: 'Recursive Web',
     titleZh: '递归之网',
     category: 'Creative Code',

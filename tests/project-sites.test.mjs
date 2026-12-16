@@ -37,3 +37,19 @@ test('the migration does not recreate retired OSINT presentations or absorb inde
   }
   assert.equal(projects.find(project => project.title === 'shuorenhua Bench').live, projectSiteUrl('shuorenhua'));
 });
+
+test('all five public projects link to the matching verified origin or working fallback', async () => {
+  const html = await readFile(new URL('../dist/projects/index.html', import.meta.url), 'utf8');
+  for (const [id, title] of Object.entries({
+    misgraph: 'MisGraph', evidence: 'Evidence Audits', recursive: 'Recursive Web',
+    shuorenhua: 'shuorenhua Bench', radar: 'Benchmark Radar',
+  })) {
+    const entry = projects.find(p => p.title === title);
+    assert.equal(entry.live, projectSiteUrl(id));
+    assert.ok(html.includes(`href="${entry.live}"`), title);
+  }
+  const radar = projects.find(p => p.title === 'Benchmark Radar');
+  assert.ok(!researchProjects.includes(radar));
+  assert.match(radar.description, /independent mirror.*Koutian Wu/);
+  assert.ok(html.includes('href="https://benchmark-radar.org/"'));
+});
