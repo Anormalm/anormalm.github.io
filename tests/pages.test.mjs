@@ -5,7 +5,6 @@ import { createServer } from 'node:http';
 import { PAGES, SITE_URL, canonicalUrl } from '../src/data/pages.js';
 import { CURRENT_PROFILE } from '../src/data/profile.js';
 import { projects, researchProjects } from '../src/data/portfolio.js';
-import { MISGRAPH_MIGRATION_READY } from '../src/data/misgraph.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, dist), 'utf8');
@@ -106,7 +105,7 @@ test('robots and sitemap expose the canonical public routes and preserve the res
   for (const [path, page] of Object.entries(PAGES)) {
     assert.equal(sitemap.includes(`<loc>${canonicalUrl(path)}</loc>`), !page.noindex, path);
   }
-  assert.equal(sitemap.includes(`${SITE_URL}/misgraph/`), !MISGRAPH_MIGRATION_READY);
+  assert.equal(sitemap.includes(`${SITE_URL}/misgraph/`), true);
   for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const path = new URL(url).pathname.slice(1);
     assert.ok((await stat(new URL(path.endsWith('/') || !path ? `${path}index.html` : path, dist))).isFile(), url);

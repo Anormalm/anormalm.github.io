@@ -5,7 +5,6 @@ have separate deployment targets, while the existing URLs remain usable.
 
 | Project | Intended domain | Deployment repository | Authoritative source |
 | --- | --- | --- | --- |
-| MisGraph | `misgraph.anormalm.com` | `Anormalm/misgraph-site` | `site/` in that repository |
 | Evidence Audits | `evidence.anormalm.com` | `Anormalm/evidence-audits-site` | `Anormalm/evidence-audits`, `codex/demo-site` |
 | Recursive Web | `recursive.anormalm.com` | `Anormalm/recursive-web-site` | Original and archive game repositories, both `main` |
 
@@ -22,7 +21,6 @@ existing records. GitHub Pages must already be configured for each hostname.
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `misgraph` | `anormalm.github.io` |
 | CNAME | `evidence` | `anormalm.github.io` |
 | CNAME | `recursive` | `anormalm.github.io` |
 
@@ -38,9 +36,7 @@ both the original game and archive game, even while DNS is pending.
 
 ## Old links and saves
 
-- MisGraph HTML redirects are gated with the portfolio cutover. They retain
-  paths, queries, and fragments; PDFs, data and release downloads remain at the
-  old `/misgraph/` and `/groundlm/` URLs. See [MisGraph details](misgraph-subdomain.md).
+- [MisGraph](misgraph-subdomain.md) stays at `https://anormalm.com/misgraph/`.
 - Evidence Audits keeps its original `/evidence-audits/` deployment, including
   `evaluate.html?sample=1` and the public data/downloads. It is not replaced by
   an unready redirect or copied into this portfolio's build output.

@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { PROJECT_SITES, projectSiteUrl } from '../src/data/projectSites.js';
 import { projects, researchProjects } from '../src/data/portfolio.js';
-import { MISGRAPH_ORIGIN, MISGRAPH_MIGRATION_READY, MISGRAPH_URL } from '../src/data/misgraph.js';
 
 test('each domain is independently gated and supports both pending and ready URLs', () => {
-  assert.deepEqual(Object.keys(PROJECT_SITES), ['misgraph', 'evidence', 'recursive']);
+  assert.deepEqual(Object.keys(PROJECT_SITES), ['evidence', 'recursive']);
   for (const [id, site] of Object.entries(PROJECT_SITES)) {
     assert.equal(new URL(site.origin).protocol, 'https:');
     assert.equal(typeof site.ready, 'boolean');
@@ -18,9 +17,6 @@ test('each domain is independently gated and supports both pending and ready URL
   }
   assert.throws(() => projectSiteUrl('missing'));
   assert.throws(() => projectSiteUrl('recursive', 'missing'));
-  assert.equal(MISGRAPH_ORIGIN, PROJECT_SITES.misgraph.origin);
-  assert.equal(MISGRAPH_MIGRATION_READY, PROJECT_SITES.misgraph.ready);
-  assert.equal(MISGRAPH_URL, projectSiteUrl('misgraph'));
 });
 
 test('Evidence Audits and both Recursive Web versions are discoverable in the portfolio', async () => {

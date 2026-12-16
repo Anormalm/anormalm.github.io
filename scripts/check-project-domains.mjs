@@ -2,12 +2,6 @@ import { resolveCname } from 'node:dns/promises';
 import { PROJECT_SITES } from '../src/data/projectSites.js';
 
 const probes = {
-  misgraph: [
-    ['/', 'text/html', 'MisGraph'],
-    ['/history.html', 'text/html', 'MisGraph'],
-    ['/run.html', 'text/html', 'MisGraph'],
-    ['/downloads/paper.pdf', 'application/pdf', null],
-  ],
   evidence: [
     ['/', 'text/html', 'Evidence Audits'],
     ['/evaluate.html?sample=1', 'text/html', 'Evidence Audits'],

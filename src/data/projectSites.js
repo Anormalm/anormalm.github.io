@@ -1,13 +1,6 @@
 // Enable each cutover only after checking its DNS, valid HTTPS certificate,
 // deployment content, and legacy URLs. Pending sites keep working old links.
 export const PROJECT_SITES = {
-  misgraph: {
-    name: 'MisGraph',
-    origin: 'https://misgraph.anormalm.com',
-    ready: false,
-    paths: { home: '' },
-    legacyUrls: { home: '/misgraph/' },
-  },
   evidence: {
     name: 'Evidence Audits',
     origin: 'https://evidence.anormalm.com',
