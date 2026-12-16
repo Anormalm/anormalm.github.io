@@ -42,6 +42,13 @@ export const PROJECT_SITES = {
       archive: 'https://anormalm.com/recursive-web-2/',
     },
   },
+  osint: {
+    name: 'OSINT Investigation Bench',
+    origin: 'https://osint.anormalm.com',
+    ready: verifiedDomains.includes('osint'),
+    paths: { home: '' },
+    legacyUrls: { home: 'https://github.com/Anormalm/osint-site#readme' },
+  },
 };
 
 export function projectSiteUrl(id, page = 'home', ready = PROJECT_SITES[id]?.ready) {

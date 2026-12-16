@@ -32,6 +32,15 @@ export const projects = [
     live: projectSiteUrl('evidence'),
   },
   {
+    title: 'OSINT Investigation Bench',
+    category: 'Research',
+    categoryZh: '研究',
+    description: 'Can an AI agent trace a claim to its source and explain what remains uncertain?',
+    descriptionZh: 'AI 智能体能否追溯一条说法的来源，并说明哪些问题仍无定论？',
+    link: 'https://github.com/Anormalm/osint-site',
+    live: projectSiteUrl('osint'),
+  },
+  {
     title: 'shuorenhua Bench',
     research: true,
     titleZh: 'shuorenhua 评测基准',

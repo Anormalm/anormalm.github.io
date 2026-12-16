@@ -11,7 +11,7 @@ npm run dev
 
 ## Production build
 
-The MisGraph Benchmark is available at [/misgraph/](https://anormalm.com/misgraph/).
+[MisGraph](https://misgraph.anormalm.com/) runs on its own subdomain. This site keeps the legacy paths working for existing bookmarks and downloads.
 Visitors can run evaluations using their own model endpoint and API key.
 See [MisGraph setup and deployment](docs/GROUNDLM.md).
 

@@ -5,7 +5,7 @@ import { PROJECT_SITES, projectSiteUrl } from '../src/data/projectSites.js';
 import { projects, researchProjects } from '../src/data/portfolio.js';
 
 test('each domain is independently gated and supports both pending and ready URLs', () => {
-  assert.deepEqual(Object.keys(PROJECT_SITES), ['misgraph', 'evidence', 'shuorenhua', 'radar', 'recursive']);
+  assert.deepEqual(Object.keys(PROJECT_SITES), ['misgraph', 'evidence', 'shuorenhua', 'radar', 'recursive', 'osint']);
   for (const [id, site] of Object.entries(PROJECT_SITES)) {
     assert.equal(new URL(site.origin).protocol, 'https:');
     assert.equal(typeof site.ready, 'boolean');
@@ -38,16 +38,19 @@ test('the migration does not recreate retired OSINT presentations or absorb inde
   assert.equal(projects.find(project => project.title === 'shuorenhua Bench').live, projectSiteUrl('shuorenhua'));
 });
 
-test('all five public projects link to the matching verified origin or working fallback', async () => {
+test('all six public projects link to the matching verified origin or working fallback', async () => {
   const html = await readFile(new URL('../dist/projects/index.html', import.meta.url), 'utf8');
   for (const [id, title] of Object.entries({
     misgraph: 'MisGraph', evidence: 'Evidence Audits', recursive: 'Recursive Web',
-    shuorenhua: 'shuorenhua Bench', radar: 'Benchmark Radar',
+    shuorenhua: 'shuorenhua Bench', radar: 'Benchmark Radar', osint: 'OSINT Investigation Bench',
   })) {
     const entry = projects.find(p => p.title === title);
     assert.equal(entry.live, projectSiteUrl(id));
     assert.ok(html.includes(`href="${entry.live}"`), title);
   }
+  const overview = projects.find(p => p.title === 'OSINT Investigation Bench');
+  assert.equal(overview.link, 'https://github.com/Anormalm/osint-site');
+  assert.equal(projectSiteUrl('osint', 'home', true), 'https://osint.anormalm.com/');
   const radar = projects.find(p => p.title === 'Benchmark Radar');
   assert.ok(!researchProjects.includes(radar));
   assert.match(radar.description, /independent mirror.*Koutian Wu/);

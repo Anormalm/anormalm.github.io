@@ -3,6 +3,7 @@ import { resolveCname } from 'node:dns/promises';
 import { PROJECT_SITES } from '../src/data/projectSites.js';
 
 const probes = {
+  osint: [['/', 'text/html', 'OSINT Investigation Bench · Lifan Hu']],
   misgraph: [
     ['/', 'text/html', 'MisGraph'],
     ['/history.html', 'text/html', 'MisGraph'],
@@ -40,7 +41,9 @@ const results = await Promise.all(Object.entries(PROJECT_SITES).map(async ([id, 
   if (!result.cname.some(name => name.toLowerCase().replace(/\.$/, '') === 'anormalm.github.io')) {
     return { ...result, ready: false };
   }
-  for (const [path, type, marker] of [['/deployment.json', 'application/json', hostname], ...probes[id]]) {
+  // The public OSINT overview is a single static page without a build manifest.
+  const checks = id === 'osint' ? probes[id] : [['/deployment.json', 'application/json', hostname], ...probes[id]];
+  for (const [path, type, marker] of checks) {
     try {
       // Ordinary HTTPS validation is intentional: never disable TLS checks or
       // override DNS here. This is the real visitor path, not a staging probe.
@@ -54,7 +57,7 @@ const results = await Promise.all(Object.entries(PROJECT_SITES).map(async ([id, 
       break;
     }
   }
-  result.ready = result.checks.length === probes[id].length + 1 && result.checks.every(check => check.ready);
+  result.ready = result.checks.length === checks.length && result.checks.every(check => check.ready);
   return result;
 }));
 console.log(JSON.stringify(results, null, 2));
