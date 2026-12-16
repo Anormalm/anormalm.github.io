@@ -1,0 +1,186 @@
+/* Hard v1 overview and results. The other research pages share research.css. */
+html:has(.rankings){scroll-padding-top:88px}
+.rankings{--cobalt:#294fd5;--ink:#14243f;--navy:var(--ink);--muted:#586881;--line:#dce3ef;--blue:#f3f6fc;--soft:#f5f8ff;background:#fff}
+.rankings [hidden]{display:none!important}
+.rankings .sr,.rankings #leaderboard caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:-1px}
+body.rankings header{height:68px;min-height:0;box-shadow:none}
+body.rankings .nav,body.rankings .layout{max-width:1216px;margin:auto;padding:0 36px;width:100%}
+body.rankings .nav{display:flex;align-items:center;gap:30px}
+body.rankings .brand{margin-right:auto;gap:8px;letter-spacing:-1.1px;font-size:25px}
+body.rankings .brand img{width:31px;height:31px}
+body.rankings nav{display:flex;align-items:center;gap:28px;margin:0}
+body.rankings nav a{font-size:15px;font-weight:600;color:var(--muted);padding:22px 0;line-height:23px}
+body.rankings nav a:hover,body.rankings nav a[aria-current]{color:var(--cobalt)}
+body.rankings .resource-menu summary{padding:6px 0;border:0;background:none;font-weight:600;font-size:15px;color:var(--muted)}
+body.rankings .resource-menu>div{max-height:72vh;overflow:auto;z-index:20}
+.rankings .run-link{white-space:nowrap;color:#fff;background:var(--cobalt);padding:9px 16px;font-size:15px;font-weight:600;line-height:1.35;border-radius:7px}
+.rankings .run-link span{margin-left:7px}
+.rankings .run-link:hover{background:#173da8}
+body.rankings main{padding:0;max-width:none}
+.rankings .overview{position:relative;padding:40px 0 30px}
+.rankings .overview img{position:absolute;right:1%;top:31px;width:30%;height:auto;pointer-events:none}
+.rankings .kicker{color:var(--muted);display:flex;align-items:center;gap:13px;font-weight:500;font-size:15px}
+.rankings .kicker span{padding:3px 9px;color:#254abb;background:#ebf1ff;border-radius:5px;font:650 13px/1.4 var(--display);letter-spacing:.1px}
+body.rankings h1{font:700 clamp(34px,3.8vw,51px)/1.12 var(--display);max-width:70%;letter-spacing:-.052em;margin:13px 0 8px}
+body.rankings .overview p{font-size:18px;line-height:1.45;margin:0;color:var(--muted);max-width:66%}
+.rankings .quick-links{display:flex;align-items:center;gap:22px;margin-top:18px}
+.rankings .quick-links a,.rankings .score-note a,body.rankings .results-meta a{color:#284ec8;font-weight:600;font-size:15px;text-decoration:none}
+.rankings .quick-links a:hover,.rankings .score-note a:hover,.rankings .results-meta a:hover{text-decoration:underline}
+body.rankings #leaderboard,body.rankings #static-leaderboard{margin:0 0 22px;padding:0;border:0;box-shadow:none}
+body.rankings #leaderboard .toolbar{margin:0 0 15px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+body.rankings #leaderboard .toolbar>*{margin:0;flex:0 1 auto;min-width:0}
+body.rankings #leaderboard .toolbar .search{flex:1 1 225px;max-width:355px}
+body.rankings #leaderboard .toolbar :is(select,input,summary,button){background-color:white;color:var(--ink);box-shadow:none;display:flex;align-items:center;padding:0 13px;border-radius:7px;font-size:15px;line-height:1.3;height:41px;min-height:41px;border:1px solid #d0d9e8;white-space:nowrap}
+body.rankings #leaderboard .toolbar input{width:100%;padding-left:37px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23657690' fill='none' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 12px center/17px}
+body.rankings #leaderboard .toolbar select{min-width:0;max-width:220px;padding-right:24px}
+body.rankings #leaderboard .toolbar button{font-weight:600}
+body.rankings #leaderboard .toolbar #standard-export{margin-left:auto;color:var(--cobalt)}
+body.rankings #leaderboard .toolbar #standard-reset{border:0;padding:0 7px;color:var(--cobalt)}
+body.rankings #leaderboard .toolbar :is(button,select,summary):hover{background-color:#f4f7fc}
+body.rankings #leaderboard .toolbar .advanced-filters select{width:100%;max-width:none}
+.rankings .advanced-filters>div{z-index:6}
+body.rankings #leaderboard .table-scroll{overflow:visible;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #20336106}
+body.rankings #leaderboard table{width:100%;min-width:0;border-collapse:separate;table-layout:fixed;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+body.rankings #leaderboard :is(th,td){position:static;text-align:left;vertical-align:middle;padding:13px 14px;border:0;border-bottom:1px solid #e6ebf3;line-height:1.28}
+body.rankings #leaderboard thead th{background:#f3f6fb;color:#435673;font:600 14px/1.35 var(--font);white-space:nowrap;padding-top:12px;padding-bottom:12px}
+body.rankings #leaderboard thead th button{color:inherit;font:inherit;line-height:1.35;padding:0;border:0;background:none;white-space:nowrap}
+.rankings [data-standard-sort]::after{content:' ↕';color:#8493a9;font-weight:400}
+.rankings [aria-sort=ascending] button::after{content:' ↑';color:var(--cobalt)}
+.rankings [aria-sort=descending] button::after{content:' ↓';color:var(--cobalt)}
+body.rankings #leaderboard [aria-sort]:not([aria-sort=none]) button{color:var(--cobalt)}
+body.rankings #leaderboard thead th:first-child{width:29%;border-radius:11px 0 0;padding-left:80px}
+body.rankings #leaderboard thead th:nth-child(2){width:21%}
+body.rankings #leaderboard thead th:nth-child(3){width:16%}
+body.rankings #leaderboard thead th:last-child{border-radius:0 11px 0 0}
+body.rankings #leaderboard tbody tr:last-child>*{border-bottom:0}
+body.rankings #leaderboard tbody tr:last-child>th{border-radius:0 0 0 11px}
+body.rankings #leaderboard tbody tr:last-child>td:last-child{border-radius:0 0 11px}
+body.rankings #leaderboard tbody tr:is(:hover,:has(input:checked))>*{background:#f6f9ff}
+body.rankings #leaderboard .model-cell{display:flex;align-items:center;gap:12px;min-width:0}
+body.rankings #leaderboard .model-cell input{margin:0;height:15px;width:15px}
+.rankings .rank{width:24px;flex:none;text-align:center;color:#60718a;font:600 14px var(--display)}
+body.rankings #leaderboard .model-button{font:650 16px/1.3 var(--display);letter-spacing:-.35px;color:var(--ink);padding:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
+body.rankings #leaderboard .model-button:hover{color:var(--cobalt);text-decoration:underline}
+body.rankings #leaderboard .model-cell small,body.rankings #leaderboard .metric-sub{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin:3px 0 0;overflow-wrap:anywhere;white-space:normal;font-weight:400}
+body.rankings #leaderboard .metric-main{font:550 16px/1.3 var(--display);color:var(--ink);letter-spacing:-.25px}
+body.rankings #leaderboard .score{display:flex;align-items:center;gap:12px}
+.rankings .meter{height:7px;flex:auto;max-width:120px;background:#e8eef9;border-radius:5px;overflow:hidden}
+.rankings .meter i{display:block;height:100%;border-radius:5px;background:#3861e6}
+body.rankings #leaderboard td:nth-child(2) .metric-main{color:#244ac1;min-width:53px;font-weight:700}
+body.rankings #leaderboard .table-foot{margin:13px 0;min-height:26px;gap:16px}
+body.rankings #leaderboard .results-meta{margin:0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;line-height:1.35}
+body.rankings .results-meta .filter-count,body.rankings .results-meta a{margin:0;font-size:14px}
+body.rankings #leaderboard .score-note{font-size:15px;color:var(--muted);margin:17px 0 10px;max-width:100%}
+.rankings .score-note b{color:#344862}
+body.rankings .reading-guide{margin:0;border:0;border-radius:0;border-top:1px solid var(--line);padding:0 2px}
+body.rankings .reading-guide>summary{font:600 16px/1.45 var(--font);padding:15px 0}
+body.rankings #studies{margin:26px 0 30px}
+body.rankings #studies h2{margin:0 0 14px;font:650 26px var(--display);letter-spacing:-.9px}
+.rankings .study-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rankings .study-pair a{display:block;padding:23px 24px;border:1px solid var(--line);border-radius:12px;background:#f8faff}
+.rankings .study-pair a:hover{border-color:#7391ee}
+.rankings .study-pair span{display:block;color:#3859b6;font-size:14px;font-weight:600}
+.rankings .study-pair strong{display:block;font:650 20px/1.28 var(--display);margin:7px 0;letter-spacing:-.5px}
+.rankings .study-pair i{font-style:normal;float:right}
+.rankings .study-pair p{margin:0;color:var(--muted);line-height:1.45}
+.rankings footer{margin-top:32px}
+@media(max-width:1060px){
+ body.rankings .nav,body.rankings .layout{padding:0 22px}
+ body.rankings .nav,body.rankings nav{gap:17px}
+ body.rankings #leaderboard :is(th,td){padding:12px 9px}
+ body.rankings #leaderboard thead th:nth-child(3){width:18%}
+ body.rankings #leaderboard .toolbar{flex-wrap:wrap}
+ body.rankings #leaderboard .toolbar select{max-width:180px}
+ body.rankings #leaderboard .model-cell{gap:8px}
+ body.rankings #leaderboard thead th:first-child{padding-left:64px}
+ body.rankings .overview img{top:48px}
+}
+@media(max-width:880px){
+ body.rankings header{height:auto;position:relative}
+ body.rankings .nav{flex-wrap:wrap;gap:0 18px;padding-top:12px}
+ body.rankings nav{order:5;flex:0 0 100%;justify-content:flex-start;gap:24px;overflow-x:auto;white-space:nowrap;width:100%}
+ body.rankings nav a{padding:12px 0;font-size:15px}
+ body.rankings .overview{padding:24px 0}
+ body.rankings .overview img{display:none}
+ body.rankings .overview p,body.rankings h1{max-width:none}
+ body.rankings #leaderboard .toolbar{display:grid;grid-template-columns:1fr 1fr 1fr}
+ body.rankings #leaderboard .toolbar .search{grid-column:span 2;max-width:none}
+ body.rankings #leaderboard .toolbar :is(select,summary,button){width:100%;max-width:none;justify-content:center}
+ body.rankings #leaderboard .toolbar #standard-export{margin:0}
+ body.rankings #leaderboard .advanced-filters>div{right:0;left:auto}
+ body.rankings #leaderboard table,body.rankings #leaderboard tbody{display:block}
+ body.rankings #leaderboard thead{display:flex;flex-wrap:wrap;gap:7px 15px;background:#f3f6fb;border-radius:10px 10px 0 0;padding:10px 15px}
+ body.rankings #leaderboard thead tr{display:contents}
+ body.rankings #leaderboard thead th{padding:0!important;border:0;width:auto!important;font-size:13px}
+ body.rankings #leaderboard thead th:is(:first-child,:nth-child(5)){display:none}
+ body.rankings #leaderboard tbody tr{display:grid;grid-template-columns:repeat(5,1fr);padding:14px;gap:13px 8px;border-bottom:1px solid var(--line)}
+ body.rankings #leaderboard tbody tr:last-child{border:0}
+ body.rankings #leaderboard tbody tr>*{border:0;padding:0;background:transparent}
+ body.rankings #leaderboard tbody th,body.rankings #leaderboard td[colspan]{grid-column:1/-1}
+ body.rankings #leaderboard td[data-label]::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+ body.rankings #leaderboard .meter,body.rankings #leaderboard td .metric-sub{display:none}
+ body.rankings #leaderboard tbody tr:has(input:checked){background:#f6f9ff}
+ .rankings .study-pair{grid-template-columns:1fr}
+ html:has(.rankings){scroll-padding-top:10px}
+}
+@media(max-width:600px){
+ body.rankings .nav,body.rankings .layout{padding-left:16px;padding-right:16px}
+ body.rankings .nav{gap:0 12px}
+ body.rankings .brand{font-size:21px;gap:5px}
+ body.rankings .brand img{width:25px;height:25px}
+ body.rankings .resource-menu summary{font-size:14px}
+ body.rankings .resource-menu>div{position:absolute;top:36px;right:-85px;width:min(285px,88vw)}
+ body.rankings .run-link{font-size:14px;padding:8px 11px}
+ body.rankings .run-link span{display:none}
+ body.rankings nav{gap:19px;justify-content:space-between}
+ body.rankings nav a{font-size:14px}
+ body.rankings h1{font-size:34px}
+ .rankings .kicker{font-size:13px;gap:8px}
+ body.rankings .overview p{font-size:16px}
+ .rankings .quick-links{margin-top:13px}
+ body.rankings #leaderboard .toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ body.rankings #leaderboard .toolbar :is(summary,select,button){font-size:14px;padding:0 9px}
+ body.rankings #leaderboard .toolbar #standard-reset{grid-row:4;grid-column:1/-1}
+ body.rankings #leaderboard .advanced-filters>div{left:0;right:auto}
+ body.rankings #leaderboard thead{gap:5px 12px}
+ body.rankings #leaderboard thead th{font-size:12px}
+ body.rankings #leaderboard [data-label=Coverage]{display:none}
+ body.rankings #leaderboard tbody tr{grid-template-columns:repeat(4,1fr);gap:12px 4px}
+ body.rankings #leaderboard .results-meta{gap:4px 14px}
+ body.rankings #leaderboard .metric-main{font-size:15px}
+ body.rankings .quick-links a{font-size:14px}
+ body.rankings #leaderboard .score-note{font-size:14px}
+}
+@media(max-width:380px){
+ body.rankings .run-link{font-size:13px;padding:7px}
+ body.rankings .brand img{display:none}
+ body.rankings .nav{gap:0 7px}
+ body.rankings .kicker{font-size:12px}
+}
+body.rankings #leaderboard .toolbar .advanced-filters summary{gap:8px}
+body.rankings #leaderboard .model-cell{max-width:none}
+body.rankings #leaderboard td{min-width:0;max-width:none}
+body.rankings #leaderboard .model-heading{padding-left:77px}
+body.rankings #leaderboard .model-cell small{word-break:normal}
+body.rankings #leaderboard .score-note a{white-space:nowrap}
+@media(max-width:880px){
+ body.rankings #leaderboard .table-scroll tbody tr>*{width:auto;min-width:0;max-width:none}
+ body.rankings #leaderboard tbody tr:has(.empty) td{white-space:normal}
+ body.rankings #leaderboard tbody tr>th{white-space:normal}
+ body.rankings #leaderboard tbody tr{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body.rankings .advanced-filters>div{max-width:calc(100vw - 48px)}
+}
+@media(max-width:600px){
+ body.rankings #leaderboard tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.rankings #leaderboard .toolbar .advanced-filters summary{gap:4px}
+ body.rankings #leaderboard .toolbar select{padding-right:14px;text-overflow:ellipsis}
+ body.rankings #leaderboard .toolbar .advanced-filters>div{width:min(280px,80vw)}
+ body.rankings #leaderboard .toolbar .advanced-filters:has(~ #standard-reset:not([hidden])) summary{font-size:13px}
+}
+@media(max-width:380px){
+ body.rankings #leaderboard thead{gap:6px;justify-content:space-between;padding:9px 8px}
+ body.rankings #leaderboard thead th{font-size:11.5px}
+ body.rankings #leaderboard tbody tr{padding:12px 9px}
+ body.rankings nav{gap:12px}
+ body.rankings .resource-menu summary{font-size:13px}
+}

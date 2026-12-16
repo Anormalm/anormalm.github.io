@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="168" viewBox="0 0 360 168" fill="none" role="img" aria-labelledby="title">
+<title id="title">Two identical graphs with different vertex names</title>
+<defs>
+  <pattern id="points" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#d3dffc"/></pattern>
+  <g id="network" stroke="#7894e1" stroke-width="1.65">
+    <path d="M20 72 71 23 133 55 110 132 40 127Z M20 72 110 132 71 23 40 127 133 55"/>
+    <path d="M71 23 133 55 110 132Z" fill="#e0eaff" stroke="#2a51da" stroke-width="2"/>
+    <g fill="#fff" stroke="#2a51da"><circle cx="20" cy="72" r="14"/><circle cx="40" cy="127" r="14"/></g>
+    <g fill="#2a51da" stroke="none"><circle cx="71" cy="23" r="15"/><circle cx="133" cy="55" r="15"/><circle cx="110" cy="132" r="15"/></g>
+  </g>
+</defs>
+<rect width="360" height="168" fill="url(#points)"/>
+<path d="M164 82H194M187 75 194 82 187 89" stroke="#73819d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="13" text-anchor="middle" fill="#fff">
+  <g transform="translate(0 6)"><use href="#network"/><text x="20" y="77" fill="#2348cb">A</text><text x="71" y="28">B</text><text x="133" y="60">C</text><text x="110" y="137">D</text><text x="40" y="132" fill="#2348cb">E</text></g>
+  <g transform="translate(206 6)"><use href="#network"/><text x="20" y="77" fill="#2348cb">C</text><text x="71" y="28">E</text><text x="133" y="60">D</text><text x="110" y="137">A</text><text x="40" y="132" fill="#2348cb">B</text></g>
+</g>
+</svg>

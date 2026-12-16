@@ -9,21 +9,59 @@ const options=()=>({query:$('#standard-search').value,status:$('#standard-status
 const allRows=()=>cohortRows(protocol,data,scope());
 const shownRows=()=>visibleRows(allRows(),options());
 const interval=m=>m?.ci95?`${percent(m.ci95[0])}–${percent(m.ci95[1])}`:'—';
-function modelCell(r){return `<div class="model-cell"><input type="checkbox" data-select="${esc(r.id)}" aria-label="Compare ${esc(r.name)}" ${selected.has(r.id)?'checked':''} ${r.eligible?'':'disabled'}><span class="model-icon">${esc(r.initials)}</span><div><button class="model-button" data-model="${esc(r.id)}">${esc(r.name)}</button><small>${esc(r.eligible?r.endpoint:r.creator)}${r.precision?' · '+esc(r.precision.toUpperCase()):''}</small><span class="cohort-status ${r.eligible?'ready':''}">${r.eligible?'Evaluated':r.status==='review'?'Needs review':'Not yet scored'}</span></div></div>`;}
+function modelCell(r, rank) {
+ const provider = r.eligible ? r.endpoint : r.creator;
+ const precision = r.precision && r.precision !== 'unknown' ? ' · '+r.precision.toUpperCase() : '';
+ const status = r.eligible ? '' : '<span class="cohort-status">'+(r.status==='review'?'Needs review':'Not yet scored')+'</span>';
+ return `<div class="model-cell">
+  <input type="checkbox" data-select="${esc(r.id)}" aria-label="Compare ${esc(r.name)}" ${selected.has(r.id)?'checked':''} ${r.eligible?'':'disabled'}>
+  <span class="rank">${r.eligible?rank:'—'}</span>
+  <div><button class="model-button" data-model="${esc(r.id)}">${esc(r.name)}</button>
+  <small>${esc(provider+precision)}</small>${status}</div>
+ </div>`;
+}
+function metric(label, value, note, bar=false) {
+ const meter=bar && value!=null ? `<span class="meter" aria-hidden="true"><i style="width:${100*value}%"></i></span>` : '';
+ return `<td data-label="${label}"><div class="score"><span class="metric-main">${percent(value)}</span>${meter}</div><span class="metric-sub">${note}</span></td>`;
+}
+function tableRow(r, index) {
+ const model = `<th scope="row">${modelCell(r, page*10+index+1)}</th>`;
+ if (!r.eligible) return `<tr class="awaiting-row">${model}<td colspan="5">No Hard v1 results</td></tr>`;
+ const m=r.metrics, kept=m.survival.degree_reversed;
+ return `<tr>${model}
+  ${metric('Accuracy',m.original.value,Math.round(m.original.value*m.original.n)+' / '+m.original.n+' correct',true)}
+  ${metric('Survival',kept.value,kept.n ? Math.round(kept.value*kept.n)+' / '+kept.n+' retained' : 'No correct originals')}
+  ${metric('Cutoffs',m.cutoff,m.counts.cutoff+' / '+m.returned)}
+  <td data-label="Coverage"><span class="metric-main">${m.returned}/${expectedScope(protocol,scope())}</span></td>
+  <td data-label="Cost / 1k"><span class="metric-main">${money(r.cost_per_1000)}</span></td>
+ </tr>`;
+}
 function render(){
  const rows=shownRows(),perModel=expectedScope(protocol,scope()),pages=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,pages-1);
  const evaluated=rows.filter(r=>r.eligible),pending=rows.length-evaluated.length;
- $('#standard-count').textContent=pending?`${evaluated.length} evaluated · ${pending} not yet scored`:`${evaluated.length} evaluated configurations · ${perModel.toLocaleString()} responses each`;
+ $('#standard-count').textContent=pending?`${evaluated.length} evaluated · ${pending} not yet scored`:`${evaluated.length} evaluated · ${perModel.toLocaleString()} responses each`;
  $('#advanced-filters').querySelector('summary').textContent=(options().status!=='eligible'||options().precision!=='all')?'More filters · active':'More filters';
- $('#standard-rows').innerHTML=rows.slice(page*10,(page+1)*10).map(r=>{
-  if(!r.eligible)return `<tr class="awaiting-row"><th scope="row">${modelCell(r)}</th><td>—</td><td>—</td><td>—</td><td>0/${perModel}</td><td>—</td></tr>`;
-  const m=r.metrics;return `<tr><th scope="row">${modelCell(r)}</th><td><span class="metric-main">${percent(m.original.value)}</span><span class="metric-sub">n=${m.original.n}</span></td><td><span class="metric-main semantic-number">${percent(m.survival.degree_reversed.value)}</span><span class="metric-sub">n=${m.survival.degree_reversed.n}</span></td><td><span class="metric-main">${percent(m.cutoff)}</span><span class="metric-sub">${m.counts.cutoff}/${m.returned}</span></td><td><span class="metric-main">${m.returned}/${perModel}</span></td><td><span class="metric-main">${money(r.cost_per_1000)}</span></td></tr>`;
- }).join('')||'<tr><td colspan="6" class="empty">No models match these filters. Reset them to see the full list.</td></tr>';
+ $('#standard-rows').innerHTML=rows.slice(page*10,(page+1)*10).map(tableRow).join('')||'<tr><td colspan="6" class="empty">No models match these filters. Reset them to see the full list.</td></tr>';
+ $('#pagination').hidden=pages===1;
+ $('#standard-reset').hidden=sort==='original' && !ascending && !options().query && options().status==='eligible' && options().precision==='all' && scope().task==='all' && scope().size==='all';
+ $('#standard-compare').hidden=!selected.size;
+ const toggle=document.querySelector('.results-meta a');
+ const showAll=options().status==='eligible';
+ const params = new URLSearchParams(location.search);
+ const filters = {...scope(),q:options().query,status:options().status,precision:options().precision};
+ for (const [key,value] of Object.entries(filters)) {
+  const defaultValue = key==='q' ? '' : key==='status' ? 'eligible' : 'all';
+  if (value===defaultValue) params.delete(key);
+  else params.set(key,value);
+ }
+ const toggleParams = new URLSearchParams(params);
+ if(showAll)toggleParams.set('status','all');else toggleParams.delete('status');
+ toggle.textContent=showAll?'Include unscored models':'Evaluated models only';
+ toggle.href=location.pathname+(toggleParams.size?'?'+toggleParams:'')+'#leaderboard';
  $('#standard-page').textContent=`${page+1} / ${pages}`;$('#standard-prev').disabled=page===0;$('#standard-next').disabled=page>=pages-1;
  document.querySelectorAll('[data-standard-sort]').forEach(b=>b.closest('th').setAttribute('aria-sort',b.dataset.standardSort===sort?ascending?'ascending':'descending':'none'));
  $('#standard-compare').disabled=selected.size<2;$('#standard-compare').textContent=`Compare selected (${selected.size})`;
  renderCharts(evaluated);renderHeatmap(evaluated);
- const params=new URLSearchParams();for(const [k,v] of Object.entries(scope()))if(v!=='all')params.set(k,v);if(options().query)params.set('q',options().query);if(options().status!=='eligible')params.set('status',options().status);if(options().precision!=='all')params.set('precision',options().precision);
  history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
 }
 function renderCharts(rows){
@@ -60,17 +98,21 @@ async function start(){
  $('#standard-task').innerHTML='<option value="all">All six tasks</option>'+Object.entries(TASKS).map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join('');
  const p=new URLSearchParams(location.search);$('#standard-search').value=p.get('q')||'';for(const [param,id] of [['task','standard-task'],['size','standard-size'],['status','standard-status'],['precision','standard-precision']]){const el=$('#'+id);if([...el.options].some(o=>o.value===p.get(param)))el.value=p.get(param);}
  const filters=$('#advanced-filters');document.addEventListener('click',e=>{if(filters.open&&!filters.contains(e.target))filters.open=false;});filters.addEventListener('keydown',e=>{if(e.key==='Escape'){filters.open=false;filters.querySelector('summary').focus();}});
- if(p.has('status')||p.has('precision'))$('#advanced-filters').open=true;
+
  for(const id of ['standard-task','standard-size','standard-status','standard-precision'])$('#'+id).addEventListener('change',filterChange);$('#standard-search').addEventListener('input',filterChange);
- $('#standard-reset').addEventListener('click',()=>{for(const id of ['standard-task','standard-size','standard-status','standard-precision'])$('#'+id).value=id==='standard-status'?'eligible':'all';$('#standard-search').value='';$('#advanced-filters').open=false;filterChange();});
+ $('#standard-reset').addEventListener('click',()=>{for(const id of ['standard-task','standard-size','standard-status','standard-precision'])$('#'+id).value=id==='standard-status'?'eligible':'all';$('#standard-search').value='';sort='original';ascending=false;$('#advanced-filters').open=false;filterChange();});
  document.querySelectorAll('[data-standard-sort]').forEach(b=>b.addEventListener('click',()=>{ascending=sort===b.dataset.standardSort?!ascending:['cutoff','cost'].includes(b.dataset.standardSort);sort=b.dataset.standardSort;page=0;render();}));
  $('#standard-prev').addEventListener('click',()=>{page--;render();});$('#standard-next').addEventListener('click',()=>{page++;render();});
- $('#standard-rows').addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(b)openDetail(b.dataset.model);});$('#standard-rows').addEventListener('change',e=>{if(e.target.matches('[data-select]')){if(e.target.checked)selected.add(e.target.dataset.select);else selected.delete(e.target.dataset.select);render();}});
+ $('#standard-rows').addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(b)openDetail(b.dataset.model);});$('#standard-rows').addEventListener('change',e=>{if(e.target.matches('[data-select]')){if(e.target.checked)selected.add(e.target.dataset.select);else selected.delete(e.target.dataset.select);$('#standard-detail').hidden=true;const id=e.target.dataset.select;render();[...document.querySelectorAll('[data-select]')].find(box=>box.dataset.select===id)?.focus({preventScroll:true});}});
  $('#standard-compare').addEventListener('click',compare);$('#standard-detail-close').addEventListener('click',()=>{$('#standard-detail').hidden=true;$('#standard-search').focus();});
  $('#standard-export').addEventListener('click',()=>download('misgraph-shared-protocol.csv',csv([['protocol_id','model','provider','precision','status','task','nodes','original_accuracy','original_n_graphs','survival','survival_n_graphs','cutoff_rate','returned_slots','expected_slots','recorded_cost_per_1000_usd'],...shownRows().map(r=>[protocol.protocol_id,r.id,r.endpoint,r.precision,r.status,scope().task,scope().size,r.metrics?.original.value,r.metrics?.original.n,r.metrics?.survival.degree_reversed.value,r.metrics?.survival.degree_reversed.n,r.metrics?.cutoff,r.metrics?.returned??0,expectedScope(protocol,scope()),r.cost_per_1000])]),'text/csv'));
  render();
  $('#standard-loading').hidden=true;$('#static-leaderboard').hidden=true;$('#canonical-dashboard').hidden=false;
- const anchor=location.hash.slice(1);if(['leaderboard','performance','task-results'].includes(anchor))document.getElementById(anchor)?.scrollIntoView({block:'start'});
+ const anchor=document.getElementById(location.hash.slice(1));
+ if(anchor){
+  for(let el=anchor;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+  anchor.scrollIntoView({block:'start',behavior:'instant'});
+ }
  }catch{
  $('#canonical-dashboard').hidden=true;$('#static-leaderboard').hidden=false;$('#standard-loading').hidden=false;
  $('#standard-loading').innerHTML='We could not load the interactive view. You can still read the full Hard v1 results below. <button type="button" id="standard-retry">Retry</button>';
