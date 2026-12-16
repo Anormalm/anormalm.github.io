@@ -1,21 +1,45 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiDownload, FiRefreshCw, FiShield } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
-import { isVisitorSignalPaused, setVisitorSignalPaused } from '../lib/visitorSignals';
-import { visitorReportCsv } from '../lib/visitorReport';
-import { useVisitorReport } from '../hooks/useVisitorReport';
-import { RetroCounter } from '../components/RetroCounter';
+import { fetchVisitorArchive, isVisitorSignalPaused, setVisitorSignalPaused } from '../lib/visitorSignals';
+import { buildVisitorReport, visitorReportCsv } from '../lib/visitorReport';
 import './Visitors.css';
 
 const Visitors = () => {
   const { locale, t } = useLanguage();
-  const { report, status, updated, refresh } = useVisitorReport();
+  const [report, setReport] = useState(null);
+  const [status, setStatus] = useState('loading');
+  const [updated, setUpdated] = useState(null);
   const [range, setRange] = useState(30);
   const [selectedDay, setSelectedDay] = useState(null);
   const [paused, setPaused] = useState(isVisitorSignalPaused);
   const privacyExcluded = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   const excluded = paused || privacyExcluded;
+
+  const refresh = useCallback(async (signal) => {
+    setStatus('loading');
+    try {
+      const archive = await fetchVisitorArchive(signal);
+      if (signal?.aborted) return;
+      const generatedAt = new Date(archive.generatedAt);
+      if (Number.isNaN(generatedAt.getTime())) throw new Error('Invalid count timestamp');
+      setReport(buildVisitorReport(archive, generatedAt));
+      setUpdated(generatedAt);
+      setStatus('ready');
+    } catch (error) {
+      if (error.name !== 'AbortError') setStatus('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    refresh(controller.signal);
+    const timer = setInterval(() => {
+      if (!document.hidden) refresh(controller.signal);
+    }, 60_000);
+    return () => { controller.abort(); clearInterval(timer); };
+  }, [refresh]);
 
   const number = new Intl.NumberFormat(locale);
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
@@ -48,7 +72,6 @@ const Visitors = () => {
           <div className="eyebrow">Visits over time</div>
           <h1>Visitor counts</h1>
         </div>
-        <RetroCounter total={report?.total} status={status} />
         <div className="traffic-actions">
           <button className="icon-button" type="button" onClick={() => refresh()} disabled={status === 'loading'} aria-label="Refresh visitor signals"><FiRefreshCw /></button>
           <Link className="button-secondary" to="/node"><FiArrowLeft />Hidden node</Link>

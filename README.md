@@ -56,7 +56,7 @@ all 32 locale catalogs.
 
 ## Visitor counts
 
-The homepage’s six-digit pixel counter links to [the visitor dashboard](https://anormalm.com/visitors/). Both show the same rolling 90-day total, which can fall when older days expire. The counter refreshes every minute while visible. Dashes mean no count is available yet.
+The six-digit pixel counter in the homepage footer links to [the visitor dashboard](https://anormalm.com/visitors/). Both show the same rolling 90-day total, which can fall when older days expire. The counter refreshes every minute while visible. Dashes mean no count is available yet.
 
 The dashboard at `/visitors` shows recorded visits by UTC day, 7-day and 30-day totals, a 30-day daily average, country totals over 90 days, and a CSV export. It is also linked from `/node` and the command palette. Like the existing signal archive, it exposes aggregate counts publicly; it is not an authenticated admin page.
 

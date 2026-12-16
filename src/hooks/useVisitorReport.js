@@ -1,49 +1,36 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { fetchVisitorArchive, recordVisitorSignal } from '../lib/visitorSignals';
 import { reportFromArchive } from '../lib/visitorReport';
 
-export const useVisitorReport = ({ recordVisit = false } = {}) => {
-  const [snapshot, setSnapshot] = useState({ status: 'loading', report: null, updated: null });
-  const pending = useRef(null);
-
-  const refresh = useCallback(async () => {
-    pending.current?.abort();
-    setSnapshot(previous => previous.status === 'loading' ? previous : { ...previous, status: 'loading' });
-    const request = new AbortController();
-    pending.current = request;
-    const timeout = setTimeout(() => request.abort(), 10000);
-    try {
-      const archive = await fetchVisitorArchive(request.signal);
-      if (pending.current !== request) return;
-      setSnapshot({ ...reportFromArchive(archive), status: 'ready' });
-    } catch {
-      // Never substitute zero for a failed read or discard a good previous count.
-      if (pending.current === request) setSnapshot(previous => ({ ...previous, status: 'error' }));
-    } finally {
-      clearTimeout(timeout);
-      if (pending.current === request) pending.current = null;
-    }
-  }, []);
+export const useVisitorReport = () => {
+  const [snapshot, setSnapshot] = useState({ status: 'loading', report: null });
 
   useEffect(() => {
-    let active = true;
-    const start = async () => {
-      // On the homepage include today's visit before reading the shared total.
-      if (recordVisit) await recordVisitorSignal();
-      if (active) refresh();
+    const controller = new AbortController();
+    const { signal } = controller;
+    let fetching = false;
+    const refresh = async () => {
+      if (signal.aborted || document.hidden || fetching) return;
+      fetching = true;
+      try {
+        const archive = await fetchVisitorArchive(signal);
+        if (!signal.aborted) setSnapshot({ ...reportFromArchive(archive), status: 'ready' });
+      } catch {
+        if (!signal.aborted) setSnapshot(previous => ({ ...previous, status: 'error' }));
+      } finally {
+        fetching = false;
+      }
     };
-    start();
-    const tick = () => { if (!document.hidden && !pending.current) refresh(); };
-    const timer = setInterval(tick, 60_000);
-    document.addEventListener('visibilitychange', tick);
+    // The recorder shares the pending promise with App's daily visit check.
+    recordVisitorSignal().then(refresh);
+    const timer = setInterval(refresh, 60_000);
+    document.addEventListener('visibilitychange', refresh);
     return () => {
-      active = false;
+      controller.abort();
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', tick);
-      pending.current?.abort();
-      pending.current = null;
+      document.removeEventListener('visibilitychange', refresh);
     };
-  }, [recordVisit, refresh]);
+  }, []);
 
-  return { ...snapshot, refresh };
+  return snapshot;
 };

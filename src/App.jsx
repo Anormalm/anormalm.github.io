@@ -42,8 +42,7 @@ function AppShell() {
   const progressScale = useSpring(scrollYProgress, { stiffness: 130, damping: 28, mass: 0.22 });
 
   useEffect(() => {
-    // Home waits for the same daily recording before displaying its count.
-    if (location.pathname !== '/') recordVisitorSignal();
+    recordVisitorSignal();
   }, [location.pathname]);
 
   useEffect(() => {

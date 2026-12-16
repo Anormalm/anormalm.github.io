@@ -68,12 +68,9 @@ const Home = () => {
   return (
     <div className="home-page portfolio-home">
       <section className="section home-intro" aria-labelledby="home-title">
-        <div className="home-heading">
-          <h1 id="home-title" className="home-title">
-            {isChinese ? '我构建会思考、会行动的系统。' : 'I build systems that think and move.'}
-          </h1>
-          <HomeCounter />
-        </div>
+        <h1 id="home-title" className="home-title">
+          {isChinese ? '我构建会思考、会行动的系统。' : 'I build systems that think and move.'}
+        </h1>
         <div className="home-intro-copy">
           <p className="home-name">{isChinese ? '我是胡立凡。' : 'I’m Lifan Hu.'}</p>
           <p>{isChinese ? '我是新加坡国立大学计算机工程专业的学生。' : 'I’m a Computer Engineering student at NUS in Singapore.'}</p>
@@ -130,6 +127,7 @@ const Home = () => {
 
       <footer className="section portfolio-footer">
         <span translate="no">© {new Date().getFullYear()} Lifan Hu · Anormalm</span>
+        <HomeCounter />
         <div className="portfolio-footer-links">
           <a href="https://github.com/Anormalm" target="_blank" rel="noreferrer" translate="no">GitHub</a>
           <a href="https://www.linkedin.com/in/anormalm/" target="_blank" rel="noreferrer" translate="no">LinkedIn</a>
