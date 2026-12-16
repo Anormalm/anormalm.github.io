@@ -1,0 +1,105 @@
+/* Study results use their own denominators. The Hard v1 filters apply to rankings only. */
+.rankings .finding{
+ display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;
+ padding:36px 0 33px;
+}
+.finding-copy .mini-label{
+ font:650 12px/1.4 var(--display);color:var(--cobalt);
+ text-transform:uppercase;letter-spacing:1.65px;
+}
+body.rankings .finding h1{
+ max-width:none;font:720 clamp(38px,4vw,58px)/1.02 var(--display);
+ letter-spacing:-.055em;margin:13px 0 15px;
+}
+.rankings .finding-copy p{
+ margin:0 0 14px;max-width:490px;color:#465976;font-size:18px;line-height:1.44;
+}
+.finding-copy strong{color:var(--ink)}
+.finding-copy a,.rankings .study-top a,.rankings .other-run{font-size:15px;color:var(--cobalt);font-weight:600}
+.finding-copy a:hover,.study-top a:hover,.rankings .other-run:hover{text-decoration:underline}
+.rankings .case-map{
+ margin:0;background:#101f3b;color:white;padding:23px 29px 18px;
+ border-radius:16px;box-shadow:0 9px 20px #16295c0b;
+}
+.case-map figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;font:630 18px/1.3 var(--display);color:#fff;letter-spacing:-.4px}
+.case-map figcaption span{font:500 14px var(--font);color:#c5d3e9;letter-spacing:0}
+#pair-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:17px 0 14px}
+.case-map .kept{--dot:#a1bfff}
+.case-map .lost{--dot:#ff906e}
+.case-map .gained{--dot:#a6f2c9}
+.case-map .missed{--dot:#576886}
+.rankings #pair-grid button{position:relative;padding:0;min-height:0;width:100%;height:auto;aspect-ratio:1.48;border:0;border-radius:3px;background:var(--dot)}
+.rankings #pair-grid button:is(:hover,:focus-visible,:focus){outline:2px solid white;outline-offset:1px;z-index:1}
+.pair-legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;color:#f3f6ff}
+.pair-legend span{display:flex;align-items:center;gap:9px}
+.pair-legend span:before{content:"";height:10px;width:10px;background:var(--dot);border-radius:2px;flex-shrink:0}
+#pair-note{border-top:1px solid #344766;margin-top:14px;padding-top:10px;color:#d0dcf0;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.rankings .view-switch{display:flex;gap:29px;align-items:center;border-bottom:1px solid #d9e1ef;flex-wrap:wrap;margin:0 0 23px}
+.rankings .view-switch a{font:600 16px/1.4 var(--font);padding:10px 0 13px;color:#556783;border-bottom:3px solid transparent;margin-bottom:-1px}
+.rankings .view-switch a:hover,.rankings .view-switch a[aria-current]{color:var(--cobalt);border-bottom-color:currentColor}
+.rankings .study-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rankings .study-top .quick-links{margin:0}
+body.rankings .study-top h2,body.rankings #studies h2{font:670 26px/1.23 var(--display);letter-spacing:-.9px;margin:0}
+.rankings .study-top+p{font-size:16px;margin:6px 0 19px;color:var(--muted);max-width:900px;line-height:1.4}
+.rankings .study-tools,.rankings #study-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rankings .study-tools{margin-bottom:15px}
+.rankings .study-tools :is(select,button){font-size:15px;line-height:1.4;height:41px;min-height:0;padding:0 12px;border-radius:7px}
+.rankings #study-export{margin-left:auto;color:var(--cobalt);font-weight:600}
+body.rankings #study-table{border:1px solid var(--line);border-spacing:0;border-radius:10px;width:100%;min-width:0;table-layout:fixed;overflow:hidden;border-collapse:separate;font-variant-numeric:tabular-nums}
+body.rankings #study-table :is(td,th){white-space:normal;word-break:normal;overflow-wrap:anywhere;text-align:center;border:0;border-bottom:1px solid #fff;border-right:1px solid #fff;line-height:1.24;position:static;padding:12px 6px;min-width:0;font-size:15px;vertical-align:middle}
+body.rankings #study-table th:first-child{width:20%;text-align:left;padding-left:15px}
+body.rankings #study-table thead th{background:#f0f4fb;font-size:14px;font-weight:600;color:#3c5376}
+body.rankings #study-table tbody th{background:#f9fbff;font-weight:600;border-bottom-color:var(--line)}
+#study-table th a:hover{color:var(--cobalt);text-decoration:underline}
+#study-table small{display:block;color:#4b607e;font-size:13px;font-weight:400;margin-top:4px}
+.rankings #studies{padding-top:13px}
+body.rankings #studies h2{margin-bottom:15px}
+.rankings #studies>a{display:grid;grid-template-columns:18% 1fr 108px;gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+#studies>a span{color:var(--muted);line-height:1.4}
+#studies>a b{font:640 16px var(--display);letter-spacing:-.2px}
+#studies>a i{font-size:15px;color:var(--cobalt);font-style:normal;text-align:right}
+#studies>a:hover b{color:var(--cobalt)}
+.rankings #leaderboard{scroll-margin-top:115px}
+@media(max-width:1000px){
+ .rankings .finding{gap:4%;grid-template-columns:1fr 1fr}
+ .rankings .case-map{padding:20px}
+ .rankings .finding-copy p{font-size:17px}
+ body.rankings #study-table thead th{font-size:13px}
+}
+@media(max-width:800px){
+ .rankings .finding{grid-template-columns:1fr;gap:20px;padding:25px 0 16px}
+ body.rankings .finding h1{font-size:41px;margin:10px 0 12px}
+ .rankings .finding-copy p{margin-bottom:9px;max-width:100%}
+ .rankings .view-switch{gap:0 20px;margin-bottom:18px}
+ .rankings .view-switch a{font-size:15px;padding:9px 0}
+ .rankings #pair-grid button{max-height:20px}
+ body.rankings #study-table{display:block;overflow:visible;border:none}
+ body.rankings #study-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body.rankings #study-table tbody{display:block}
+ body.rankings #study-table tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:9px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+ body.rankings #study-table tbody th:first-child{width:auto;grid-column:1/-1;padding:11px 12px}
+ body.rankings #study-table td{padding:10px 3px;font-size:14px}
+ body.rankings #study-table td:before{display:block;content:attr(data-label);font-size:12px;min-height:30px;margin-bottom:5px;color:#344a68}
+ body.rankings #study-table small{font-size:12px}
+ .rankings #studies>a{grid-template-columns:1fr auto;gap:6px;padding:14px 0}
+ #studies>a span{grid-column:1/-1;grid-row:2;font-size:15px}
+}
+@media(max-width:560px){
+ .rankings .case-map{padding:16px 16px 13px;border-radius:12px}
+ #pair-grid{gap:4px;margin:12px 0}
+ .case-map figcaption{font-size:16px}
+ .case-map figcaption span,.pair-legend,#pair-note{font-size:13px}
+ .pair-legend{gap:3px 8px}
+ .pair-legend span{gap:5px}
+ body.rankings .study-top h2{font-size:23px}
+ .rankings .study-top+p{font-size:15px;margin-bottom:14px}
+ .rankings .study-top .quick-links{gap:12px}
+ .rankings .study-top a,.rankings .study-top .quick-links a{font-size:14px}
+ .rankings .study-tools :is(select,button){font-size:14px;padding:0 8px}
+ .rankings .view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:12px}
+ .rankings .view-switch a{font-size:14px;text-align:center;background:#f1f4fb;border-radius:6px;border:0;margin:0;padding:9px 2px}
+ .rankings .view-switch a[aria-current]{background:#254ed1;color:white}
+ .rankings #leaderboard{scroll-margin-top:179px}
+ body.rankings #study-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.rankings #study-table td:before{min-height:0;font-size:13px}
+}

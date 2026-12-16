@@ -26,7 +26,7 @@ function metric(label, value, note, bar=false) {
 }
 function tableRow(r, index) {
  const model = `<th scope="row">${modelCell(r, page*10+index+1)}</th>`;
- if (!r.eligible) return `<tr class="awaiting-row">${model}<td colspan="5">No Hard v1 results</td></tr>`;
+ if (!r.eligible) return `<tr class="awaiting-row">${model}<td colspan="5"><a class="other-run" href="${esc(r.history_url)}">View results from other studies ↗</a></td></tr>`;
  const m=r.metrics, kept=m.survival.degree_reversed;
  return `<tr>${model}
   ${metric('Accuracy',m.original.value,Math.round(m.original.value*m.original.n)+' / '+m.original.n+' correct',true)}
@@ -54,10 +54,10 @@ function render(){
   if (value===defaultValue) params.delete(key);
   else params.set(key,value);
  }
- const toggleParams = new URLSearchParams(params);
- if(showAll)toggleParams.set('status','all');else toggleParams.delete('status');
- toggle.textContent=showAll?'Include unscored models':'Evaluated models only';
- toggle.href=location.pathname+(toggleParams.size?'?'+toggleParams:'')+'#leaderboard';
+ toggle.textContent=showAll?'Explore the 21-model pilot →':'Evaluated models only';
+ const eligibleParams=new URLSearchParams(params);
+ eligibleParams.delete('status');
+ toggle.href=showAll?'#pilot':location.pathname+(eligibleParams.size?'?'+eligibleParams:'')+'#leaderboard';
  $('#standard-page').textContent=`${page+1} / ${pages}`;$('#standard-prev').disabled=page===0;$('#standard-next').disabled=page>=pages-1;
  document.querySelectorAll('[data-standard-sort]').forEach(b=>b.closest('th').setAttribute('aria-sort',b.dataset.standardSort===sort?ascending?'ascending':'descending':'none'));
  $('#standard-compare').disabled=selected.size<2;$('#standard-compare').textContent=`Compare selected (${selected.size})`;
@@ -108,7 +108,9 @@ async function start(){
  $('#standard-export').addEventListener('click',()=>download('misgraph-shared-protocol.csv',csv([['protocol_id','model','provider','precision','status','task','nodes','original_accuracy','original_n_graphs','survival','survival_n_graphs','cutoff_rate','returned_slots','expected_slots','recorded_cost_per_1000_usd'],...shownRows().map(r=>[protocol.protocol_id,r.id,r.endpoint,r.precision,r.status,scope().task,scope().size,r.metrics?.original.value,r.metrics?.original.n,r.metrics?.survival.degree_reversed.value,r.metrics?.survival.degree_reversed.n,r.metrics?.cutoff,r.metrics?.returned??0,expectedScope(protocol,scope()),r.cost_per_1000])]),'text/csv'));
  render();
  $('#standard-loading').hidden=true;$('#static-leaderboard').hidden=true;$('#canonical-dashboard').hidden=false;
- const anchor=document.getElementById(location.hash.slice(1));
+ const hash=location.hash.slice(1);
+ const anchor=['leaderboard','experiments','tasks','ordering','pilot','budget'].includes(hash) ?
+  document.getElementById('hard-v1') : document.getElementById(hash);
  if(anchor){
   for(let el=anchor;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
   anchor.scrollIntoView({block:'start',behavior:'instant'});
