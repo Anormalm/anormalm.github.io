@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FiCommand, FiCornerDownLeft, FiSearch, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiCommand, FiCornerDownLeft, FiSearch, FiX } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
 import { keepItemVisible } from '../lib/browserInteractions';
 
@@ -36,6 +36,17 @@ const CommandPalette = ({ onToggleGlitch }) => {
       keywords,
       run: () => navigate(path),
     })),
+    {
+      id: 'ghost',
+      label: isChinese ? '唤醒幽灵信号' : 'Wake the ghost signal',
+      meta: isChinese ? '首页彩蛋' : 'Home easter egg',
+      keywords: 'ghost home signal',
+      run: () => {
+        sessionStorage.setItem('anormalm-ghost-on-arrival', '1');
+        navigate('/');
+        window.dispatchEvent(new Event('anormalm:ghost'));
+      },
+    },
     {
       id: 'chaos',
       label: isChinese ? '随机化实验室' : 'Randomize the Lab',
@@ -162,13 +173,13 @@ const CommandPalette = ({ onToggleGlitch }) => {
       {open && (
           <Motion.section
             className="command-palette"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.14 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -18, scale: reduceMotion ? 1 : 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="command-header">
               <FiCommand aria-hidden="true" />
-              <span>{isChinese ? '命令面板' : 'Command palette'}</span>
+              <span>ANORMALM / COMMAND</span>
               <button type="button" onClick={() => setOpen(false)} aria-label={isChinese ? '关闭命令面板' : 'Close command palette'}><FiX /></button>
             </div>
             <label className="command-search">
@@ -204,12 +215,12 @@ const CommandPalette = ({ onToggleGlitch }) => {
                   onClick={() => execute(command)}
                 >
                   <span><strong>{command.label}</strong><small>{command.meta}</small></span>
-                  {index === activeIndex && <FiCornerDownLeft aria-hidden="true" />}
+                  {index === activeIndex ? <FiCornerDownLeft /> : <FiArrowRight />}
                 </button>
               ))}
-              {!visibleCommands.length && <p>{isChinese ? '没有匹配的命令。' : 'No matching commands.'}</p>}
+              {!visibleCommands.length && <p>{isChinese ? '没有匹配的信号。' : 'No matching signal.'}</p>}
             </div>
-            <div className="command-footer"><span>↑↓ {isChinese ? '选择' : 'select'}</span><span>↵ {isChinese ? '打开' : 'open'}</span><span>/ {isChinese ? '打开' : 'open'}</span></div>
+            <div className="command-footer"><span>↑↓ {isChinese ? '选择' : 'select'}</span><span>↵ {isChinese ? '打开' : 'open'}</span><span>/ {isChinese ? '再次唤醒' : 'to wake'}</span></div>
           </Motion.section>
       )}
     </dialog>, document.body,

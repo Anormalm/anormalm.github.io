@@ -1,8 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { motion as Motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
+import AmbientField from './components/AmbientField';
 import DebugHud from './components/DebugHud';
+import SignalCursor from './components/SignalCursor';
+import RouteSignal from './components/RouteSignal';
 import RouteScroll from './components/RouteScroll';
 import CommandPalette from './components/CommandPalette';
 import Home from './pages/Home';
@@ -65,6 +68,10 @@ function AppShell() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.dataset.ambient = ambientMode;
+  }, [ambientMode]);
+
+  useEffect(() => {
     document.documentElement.dataset.overclock = overclockMode ? 'on' : 'off';
   }, [overclockMode]);
 
@@ -85,9 +92,6 @@ function AppShell() {
     };
 
     const onKeyDown = (event) => {
-      const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable) return;
-
       if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'g') {
         setGlitchMode((previous) => !previous);
         return;
@@ -111,27 +115,39 @@ function AppShell() {
   return (
     <>
       <PageMetadata />
-      <Motion.div className="scroll-progress" style={{ scaleX: reduceMotion ? scrollYProgress : progressScale }} aria-hidden="true" />
+      <AmbientField />
+      <Motion.div className="scroll-progress" style={{ scaleX: progressScale }} aria-hidden="true" />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="route-stage">
-        <Suspense fallback={<div className="section" aria-busy="true"><p>{t(isChinese ? pageForPath(location.pathname).titleZh : pageForPath(location.pathname).title)}</p></div>}>
-          <Routes location={location}>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/writings" element={<Writings />} />
-            <Route path="/lab" element={<Lab />} />
-            <Route path="/cv" element={<CV />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/node" element={<Node />} />
-            <Route path="/visitors" element={<Visitors />} />
-            <Route path="/writings/*" element={<Navigate to="/writings" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <RouteScroll pathname={location.pathname} hash={location.hash} />
-        </Suspense>
-      </main>
+      <RouteSignal key={`route-signal-${location.pathname}`} pathname={location.pathname} />
+      <AnimatePresence mode="wait">
+        <Motion.main
+          key={location.pathname}
+          className="route-stage"
+          initial={false}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : -18, filter: reduceMotion ? 'none' : 'blur(6px)' }}
+          transition={{ duration: reduceMotion ? 0.01 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Suspense fallback={<div className="section" aria-busy="true"><p>{t(isChinese ? pageForPath(location.pathname).titleZh : pageForPath(location.pathname).title)}</p></div>}>
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/writings" element={<Writings />} />
+              <Route path="/lab" element={<Lab />} />
+              <Route path="/cv" element={<CV />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/node" element={<Node />} />
+              <Route path="/visitors" element={<Visitors />} />
+              <Route path="/writings/*" element={<Navigate to="/writings" replace />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <RouteScroll pathname={location.pathname} hash={location.hash} />
+          </Suspense>
+        </Motion.main>
+      </AnimatePresence>
       <CommandPalette onToggleGlitch={() => setGlitchMode((previous) => !previous)} />
+      <SignalCursor />
       <DebugHud ambientMode={ambientMode} />
     </>
   );
