@@ -5,7 +5,7 @@ import { PROJECT_SITES, projectSiteUrl } from '../src/data/projectSites.js';
 import { projects, researchProjects } from '../src/data/portfolio.js';
 
 test('each domain is independently gated and supports both pending and ready URLs', () => {
-  assert.deepEqual(Object.keys(PROJECT_SITES), ['evidence', 'recursive']);
+  assert.deepEqual(Object.keys(PROJECT_SITES), ['misgraph', 'evidence', 'shuorenhua', 'radar', 'recursive']);
   for (const [id, site] of Object.entries(PROJECT_SITES)) {
     assert.equal(new URL(site.origin).protocol, 'https:');
     assert.equal(typeof site.ready, 'boolean');
@@ -35,5 +35,5 @@ test('the migration does not recreate retired OSINT presentations or absorb inde
   for (const path of ['osint-1', 'osint-intro', 'ip', 'recursive-web', 'recursive-web-2', 'evidence-audits']) {
     await assert.rejects(stat(new URL(`../dist/${path}/`, import.meta.url)), { code: 'ENOENT' });
   }
-  assert.equal(projects.find(project => project.title === 'shuorenhua Bench').live, 'https://human-bench-sandy.vercel.app');
+  assert.equal(projects.find(project => project.title === 'shuorenhua Bench').live, projectSiteUrl('shuorenhua'));
 });

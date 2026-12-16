@@ -29,6 +29,8 @@ jobs:
       - run: npm run test:languages
       - run: npm run test:visitors
       - run: npm run test:interactions
+      - name: Check project HTTPS and keep old links for pending hosts
+        run: node scripts/check-project-domains.mjs --prepare
       - run: npm run build
       - run: npm run test:pages
       - uses: actions/upload-pages-artifact@v3

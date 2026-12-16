@@ -45,7 +45,7 @@ export const projects = [
     tags: ['LLM evaluation', 'Human preference', 'Python'],
     tagsZh: ['大模型评测', '人类偏好', 'Python'],
     link: 'https://github.com/Anormalm/human-bench',
-    live: 'https://human-bench-sandy.vercel.app',
+    live: projectSiteUrl('shuorenhua'),
     featured: true,
   },
   {

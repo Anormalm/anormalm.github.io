@@ -1,15 +1,15 @@
-# MisGraph links
+# MisGraph compatibility
 
-[MisGraph](https://anormalm.com/misgraph/) lives in `public/misgraph/`. Keep
-the portfolio, citations and sitemap pointed here. Never redirect this directory
-back to the subdomain.
+The [subdomain deployment](https://github.com/Anormalm/misgraph-domain) reads
+the public source in [misgraph-site](https://github.com/Anormalm/misgraph-site).
+Its separate deployment lets both old project URLs work before DNS is ready.
 
-The portfolio build maps each old `/groundlm/` page to its matching page under
-`/misgraph/`. The [standalone build](https://github.com/Anormalm/misgraph-site)
-does the same for the GitHub project URL and any hostname attached to it.
-The redirects keep query parameters and fragments in the browser. Downloads
-and data remain available as files at each address.
+Until the [domain checks](project-domains.md) pass, /misgraph/ serves all
+16 pages and /groundlm/ opens the equivalent path. A verified build switches
+portfolio links and HTML redirects to https://misgraph.anormalm.com/ while
+preserving searches, fragments and a no-JavaScript fallback. PDFs, datasets
+and other assets remain files at their earlier locations. The project alias
+/misgraph-site/ continues through /misgraph/ without a redirect loop.
 
-For example, `/groundlm/results.html?size=32#performance` should end at
-`/misgraph/results.html?size=32#performance`. Verify the same path on the
-standalone site and check that the paper and dataset still download directly.
+For updates, sync the public site source with public/misgraph/ and dispatch
+the subdomain build. Keep private research material out of both deployments.
