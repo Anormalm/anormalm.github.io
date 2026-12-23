@@ -39,10 +39,10 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <main>
 <section id="gate" aria-labelledby="gate-title">
 <div class="mono">NORTH POLE POST / 1225</div>
-<h1 id="gate-title">你有一份<br>圣诞密件待签收。</h1>
-<p>您的男朋友托圣诞老人寄来了一份礼物。由于驯鹿不认识路，烦请凭明信片上的线索领取。</p>
+<h1 id="gate-title">贺卡的第二页。</h1>
+<p>嘿嘿，真找过来了啊。</p>
 <form id="unlock">
-<label for="key">请问：雪地里藏了几朵花？</label>
+<label for="key">先数一下卡上有几朵花。</label>
 <div class="controls"><input id="key" name="key" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="feedback"><button type="submit">签收</button></div>
 <p id="feedback" role="status" aria-live="polite"></p>
 </form>
@@ -51,11 +51,11 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <section id="letter" aria-labelledby="letter-title" hidden>
 <div class="flower" aria-hidden="true"><span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span><span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="center"></span></div>
 <div class="mono">DELIVERED · 2026.12.25</div>
-<h1 id="letter-title" tabindex="-1">圣诞快乐，我的小朋友。</h1>
-<p>圣诞老人每年只给我一个愿望，我有点贪心，想预订未来很多年的圣诞节。</p>
-<p>想和你在陌生的城市里看灯，走错路，吃好吃的东西。也想和你在家里，过一个什么都没发生的冬天。</p>
-<p>至于明年的礼物是什么，我还没想好。<br>但收件人已经确定了。</p>
-<div class="signature">— Lifan<br>北极邮局：长期投递。</div>
+<h1 id="letter-title" tabindex="-1">圣诞快乐呀，宝贝。</h1>
+<p>今年忙了好多乱七八糟的东西。但说实话，有时候我最期待的就是跟你出去玩。</p>
+<p>以后还想跟你去好多地方，吃好多好吃的。也想有很多很多不用赶时间的日子，跟你待在一起，什么都不干也行。</p>
+<p>明年也一起过圣诞吧。爱你。</p>
+<div class="signature">— 你的笨蛋男朋友</div>
 </section>
 </main>
 <script>
@@ -69,7 +69,7 @@ form.addEventListener('submit',function(event){
   document.getElementById('letter').hidden=false;
   document.getElementById('letter-title').focus();
  }else{
-  feedback.textContent='驯鹿提醒：背面是雪花干扰项，只数粉色的花哦！';
+  feedback.textContent='不是，你不会真在数背面吧哈哈哈。数粉色的！';
   input.select();
  }
 });
