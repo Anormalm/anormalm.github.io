@@ -50,6 +50,7 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 .quotation{border-left:2px solid #bd8f77;margin:20px 0;padding:4px 0 4px 15px;color:#5d5247;font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
 .quotation p{margin:0 0 8px}.quotation cite{font:12px/1.6 system-ui,sans-serif;color:var(--muted);font-style:normal}.quotation a{color:inherit;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.loading-fill{transition:none}.loading-panel{animation:none}}
+.next-letter{display:block;text-align:center;border-radius:10px;background:#9b3444;color:#fff;padding:11px 15px;text-decoration:none;font-weight:650;margin-top:18px}.next-letter:hover{background:#792631}.next-letter:focus-visible{outline:3px solid #5c738e;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <section id="stage1" class="panel" aria-labelledby="stage1-title">
 <div class="mono">USAGE RESTORED / 1225</div>
 <h1 id="stage1-title" tabindex="-1">小企鹅，欢迎回来。</h1>
-<p>狐狸刚给你续上了额度。接着读之前，还得过三关。嘿嘿。</p>
+<p>狐狸刚给你续上了额度。年度最后一个密室，2P 请准备。</p>
 <form id="flowers">
 <label for="flower-answer">卡片上一共有几朵花？</label>
 <div class="controls"><input id="flower-answer" inputmode="numeric" type="text" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="flower-feedback"><button type="submit">下一关</button></div>
@@ -97,15 +98,12 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <p class="feedback" id="gift-feedback" role="status" aria-live="polite"></p>
 </section>
 <section id="letter" class="panel" aria-labelledby="letter-title" hidden>
-<div class="flower" aria-hidden="true"><span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span><span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="center"></span></div>
-<div class="mono">2026.12.25</div>
-<h1 id="letter-title" tabindex="-1">亲爱的小企鹅：</h1>
-<p>刚才写到哪了？哦对，狐狸的圣诞愿望。</p><p>世界上有那么多人，我们居然认识了彼此，还一起度过了那么多日子。有时候想到这件事，还是觉得很幸运。</p>
-<blockquote class="quotation"><p>我们曾梦见彼此是陌生人，醒来才发现，我们已经是彼此珍爱的人。</p><cite>—— 泰戈尔《飞鸟集》第九首（译自原文）</cite></blockquote>
-<p>今年有很多事情在忙，但我始终很期待和你在一起的时间。希望明年我们能去更多地方，看看那些还没见过的风景；也希望我们能有更多不用赶时间的下午，就安安静静地待在一起。</p>
-<p>很喜欢你。谢谢你出现在我的生活里。</p>
-<p>圣诞快乐，愿你的每一天都能过得开心一点。</p>
-<div class="signature">— 你的狐狸<br>2026 年圣诞节<br>P.S. LY = love you.</div>
+<div class="mono">CO-OP COMPLETE / 1225</div>
+<h1 id="letter-title" tabindex="-1">密室逃脱成功。</h1>
+<p>1P 狐狸 · 2P 企鹅</p>
+<p>好啦，真的写完了。最后的信单独放在另一个地方了。</p>
+<a class="next-letter" href="/1225/letter/">打开狐狸的信</a>
+<p class="hint">正在前往最终页面……</p>
 </section>
 </main>
 <script>
@@ -116,9 +114,9 @@ let current=-1;
 let pending=null, timer=null;
 const builds=[
  {title:'启动圣诞项目',logs:[[0,'$ git log --oneline'],[12,'写一张贺卡'],[26,'又跑去改网站'],[44,'加一个彩蛋……变成三关'],[67,'算了，连 loading 都做了'],[92,'预计工作量：小改一下。实际：别问。'],[100,'OK，终于能打开了。']]},
- {title:'正在处理花朵数据',logs:[[0,'$ run flower_count'],[24,'读取明信片……'],[58,'过滤背面的白花，数量有点离谱'],[86,'粉色花朵：匹配成功'],[100,'通过第一关。']]},
- {title:'正在解码圣诞节',logs:[[0,'$ decode 1225'],[25,'读取圣诞邮戳……'],[57,'只有两个字母，为什么还需要 loading'],[91,'因为你男朋友很无聊。'],[100,'解码成功。']]},
- {title:'正在准备情书',logs:[[0,'$ open christmas_letter'],[16,'连接男朋友的大脑……'],[35,'检测到过量废话'],[58,'正在删掉那些很肉麻的话'],[83,'提取一句人话……'],[99,'99% 这回真不是卡住了'],[100,'好啦，不闹了。']]}
+ {title:'正在处理花朵数据',logs:[[0,'$ run flower_count'],[24,'读取明信片……'],[58,'过滤背面的白花，数量有点离谱'],[86,'粉色花朵：匹配成功'],[100,'2P 第一关通过。']]},
+ {title:'正在解码圣诞节',logs:[[0,'$ decode 1225'],[25,'读取圣诞邮戳……'],[57,'只有两个字母，为什么还需要 loading'],[91,'因为狐狸很无聊。'],[100,'解码成功。']]},
+ {title:'正在打开最后的信',logs:[[0,'$ open christmas_letter'],[16,'连接 1P 狐狸的大脑……'],[35,'检测到过量废话'],[58,'正在删掉那些很肉麻的话'],[83,'提取一句人话……'],[99,'99% 这回真不是卡住了'],[100,'双人模式通关。']]}
 ];
 function show(index){
  current=index;
@@ -128,6 +126,7 @@ function show(index){
  byId('progress').querySelectorAll('span').forEach((span,i)=>span.classList.toggle('done',i<index));
  byId('progress').setAttribute('aria-label',index===3?'三关全部完成':'第 '+(index+1)+' 关，共 3 关');
  byId(titles[index]).focus();
+ if(index===3)window.location.assign('/1225/letter/');
 }
 function finishLoad(){
  if(pending===null)return;
