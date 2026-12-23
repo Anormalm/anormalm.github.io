@@ -65,8 +65,8 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 </section>
 <section id="stage1" class="panel" aria-labelledby="stage1-title">
 <div class="mono">USAGE RESTORED / 1225</div>
-<h1 id="stage1-title" tabindex="-1">小企鹅，欢迎回来。</h1>
-<p>狐狸刚给你续上了额度。还有三道题，不准直接找我要答案啊哈哈哈。</p>
+<h1 id="stage1-title" tabindex="-1">Welcome back, Zephyr.</h1>
+<p>额度已续。三道题，别找我作弊。</p>
 <form id="flowers">
 <label for="flower-answer">卡片上一共有几朵花？</label>
 <div class="controls"><input id="flower-answer" inputmode="numeric" type="text" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="flower-feedback"><button type="submit">下一关</button></div>
@@ -77,19 +77,19 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <section id="stage2" class="panel" aria-labelledby="stage2-title" hidden>
 <div class="mono">1225 / 02</div>
 <h1 id="stage2-title" tabindex="-1">12.25</h1>
-<p>这两个数字除了圣诞节，还能拼出什么？</p>
+<p>把数字换成字母，再还原成一句话。</p>
 <div class="cipher" aria-hidden="true"><span>12</span><span>25</span></div>
 <p class="hint">A = 1，B = 2，C = 3……</p>
 <form id="cipher">
-<label for="cipher-answer">两个英文字母。</label>
-<div class="controls"><input id="cipher-answer" type="text" autocomplete="off" autocapitalize="characters" maxlength="6" placeholder="??" required aria-describedby="cipher-feedback"><button type="submit">下一关</button></div>
+<label for="cipher-answer">两个英文单词。</label>
+<div class="controls"><input id="cipher-answer" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Your answer" required aria-describedby="cipher-feedback"><button type="submit">下一关</button></div>
 <p class="feedback" id="cipher-feedback" role="status" aria-live="polite"></p>
 </form>
 </section>
 <section id="stage3" class="panel" aria-labelledby="stage3-title" hidden>
 <div class="mono">1225 / 03</div>
 <h1 id="stage3-title" tabindex="-1">最后一下！</h1>
-<p>我把剩下的话塞进了其中一个礼盒。三张便签里，只有一句是真的。</p>
+<p>信在一个礼盒里。三张便签，只有一句是真的。</p>
 <div class="gifts" aria-label="选择礼盒">
 <button type="button" class="gift" data-choice="red"><span class="package" style="--wrap:#a23e4e" aria-hidden="true"></span><span><strong>红盒</strong><small>「不在红盒里。」</small></span></button>
 <button type="button" class="gift" data-choice="green"><span class="package" style="--wrap:#315d49" aria-hidden="true"></span><span><strong>绿盒</strong><small>「在红盒里。」</small></span></button>
@@ -98,12 +98,11 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <p class="feedback" id="gift-feedback" role="status" aria-live="polite"></p>
 </section>
 <section id="letter" class="panel" aria-labelledby="letter-title" hidden>
-<div class="mono">1225 / FOR PENGUIN</div>
+<div class="mono">1225 / FOR ZEPHYR</div>
 <h1 id="letter-title" tabindex="-1">好啦，不闹了。</h1>
 
-<p>小企鹅，剩下的话认真写了。</p>
-<a class="next-letter" href="/1225/letter/">打开狐狸的信</a>
-<p class="hint">正在前往最终页面……</p>
+<p>Zephyr，剩下的话认真写了。</p>
+<a class="next-letter" href="/1225/letter/">打开信</a>
 </section>
 </main>
 <script>
@@ -113,10 +112,10 @@ const titles=['stage1-title','stage2-title','stage3-title','letter-title'];
 let current=-1;
 let pending=null, timer=null;
 const builds=[
- {title:'启动圣诞项目',logs:[[0,'$ git log --oneline'],[12,'写一张贺卡'],[26,'又跑去改网站'],[44,'加一个彩蛋……变成三关'],[67,'算了，连 loading 都做了'],[92,'预计工作量：小改一下。实际：别问。'],[100,'OK，终于能打开了。']]},
- {title:'正在处理花朵数据',logs:[[0,'$ run flower_count'],[24,'读取明信片……'],[58,'过滤背面的白花，数量有点离谱'],[86,'粉色花朵：匹配成功'],[100,'第一关通过。']]},
- {title:'正在解码圣诞节',logs:[[0,'$ decode 1225'],[25,'读取圣诞邮戳……'],[57,'只有两个字母，为什么还需要 loading'],[91,'因为狐狸很无聊。'],[100,'解码成功。']]},
- {title:'正在打开最后的信',logs:[[0,'$ open christmas_letter'],[16,'连接 1P 狐狸的大脑……'],[35,'检测到过量废话'],[58,'正在删掉那些很肉麻的话'],[83,'提取一句人话……'],[99,'99% 这回真不是卡住了'],[100,'好啦，不闹了。']]}
+ {title:'启动圣诞项目',logs:[[0,'$ git log --oneline'],[25,'写了张贺卡'],[50,'又改了一晚上网站'],[85,'小改一下 (骗人的)'],[100,'READY']]},
+ {title:'校验贺卡',logs:[[0,'$ run flower_count'],[50,'忽略背面白花……'],[100,'PASS']]},
+ {title:'正在解码',logs:[[0,'$ decode 1225'],[50,'LY → ...'],[100,'LOVE YOU']]},
+ {title:'正在打开信',logs:[[0,'$ open christmas_letter'],[30,'删除 AI 废话……'],[65,'找到去年的照片'],[99,'99% 真的没卡住'],[100,'FOR ZEPHYR']]}
 ];
 function show(index){
  current=index;
@@ -169,17 +168,17 @@ function bindForm(formId,inputId,feedbackId,index,correct,hint){
    byId(feedbackId).textContent='';
    beginLoad(index+1);
   }else{
-   byId(feedbackId).textContent=hint;
+   byId(feedbackId).textContent=typeof hint==='function'?hint(input.value):hint;
    input.select();
   }
  });
 }
-bindForm('flowers','flower-answer','flower-feedback',0,value=>Number(value.trim())===7,'不是，你不会真在数背面吧哈哈哈。数粉色的！');
-bindForm('cipher','cipher-answer','cipher-feedback',1,value=>value.toUpperCase().replace(/\s/g,'')==='LY','把 12 和 25 分别换成字母表里对应的字母。');
+bindForm('flowers','flower-answer','flower-feedback',0,value=>Number(value.trim())===7,'哈哈哈，数粉色的！');
+bindForm('cipher','cipher-answer','cipher-feedback',1,value=>value.toUpperCase().replace(/\s/g,'')==='LOVEYOU',value=>value.toUpperCase().replace(/\s/g,'')==='LY'?'LY 是对的，再把缩写补全！':'先按字母表解码，再想想缩写。');
 document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{
  if(current!==2)return;
  if(button.dataset.choice==='gold')beginLoad(3);
- else byId('gift-feedback').textContent='不对，再看看红盒和绿盒的话，刚好互相矛盾哦。';
+ else byId('gift-feedback').textContent='红盒和绿盒的便签互相矛盾哦。';
 }));
 beginLoad(0);
 </script>
