@@ -40,11 +40,28 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 .feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
 .gifts{display:grid;gap:12px;margin:22px 0 0}.gift{display:flex;align-items:center;gap:15px;text-align:left;width:100%;background:#fffdf8;border:1px solid #d9c9b6;color:var(--ink);white-space:normal;padding:14px 15px}.gift:hover{background:#f5ecdc}.gift:focus-visible{outline:3px solid #5c738e}
 .package{position:relative;flex:0 0 46px;height:40px;border-radius:4px;background:var(--wrap)}.package:before{content:'';position:absolute;left:19px;top:0;width:8px;height:40px;background:#f6e6ba}.package:after{content:'';position:absolute;left:0;top:16px;width:46px;height:7px;background:#f6e6ba}.gift strong{display:block;font-size:15px}.gift small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6}
+
+.loading-panel{min-height:280px;display:flex;flex-direction:column;justify-content:center;animation:arrive .3s ease-out}
+.terminal{margin:18px 0 16px;background:#1e352e;border-radius:9px;padding:15px 13px;color:#e9f5e4;min-height:156px;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.terminal p{margin:3px 0}.terminal p:last-child{color:#fff0cd}.terminal p:not(:last-child){color:#b9d0bc}
+.loading-track{height:8px;border-radius:20px;background:#e7dacc;overflow:hidden}.loading-fill{width:0%;height:100%;background:#9b3444;transition:width .35s ease;border-radius:20px}
+.load-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font:12px/1.6 ui-monospace,monospace;color:var(--muted)}
+.skip{border:0;background:transparent;color:var(--muted);font-size:12px;min-height:44px;cursor:pointer;text-decoration:underline;padding:8px 0 8px 12px}.skip:hover{background:transparent;color:var(--ink)}
+.quotation{border-left:2px solid #bd8f77;margin:20px 0;padding:4px 0 4px 15px;color:#5d5247;font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+.quotation p{margin:0 0 8px}.quotation cite{font:12px/1.6 system-ui,sans-serif;color:var(--muted);font-style:normal}.quotation a{color:inherit;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.loading-fill{transition:none}.loading-panel{animation:none}}
 </style>
 </head>
 <body>
 <main>
 <div class="progress" id="progress" aria-label="第 1 关，共 3 关"><span></span><span></span><span></span></div>
+<section id="loading" class="loading-panel" aria-labelledby="loading-title" hidden>
+<div class="mono">1225.EXE</div>
+<h1 id="loading-title" tabindex="-1">正在启动……</h1>
+<div class="terminal" id="load-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+<div class="loading-track" id="loading-track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loading-fill" class="loading-fill"></div></div>
+<div class="load-footer"><span id="load-percent">0%</span><button type="button" class="skip" id="skip-load">跳过加载</button></div>
+</section>
 <section id="stage1" class="panel" aria-labelledby="stage1-title">
 <div class="mono">1225 / 01</div>
 <h1 id="stage1-title" tabindex="-1">哈哈哈哈，真找来了。</h1>
@@ -82,26 +99,68 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <section id="letter" class="panel" aria-labelledby="letter-title" hidden>
 <div class="flower" aria-hidden="true"><span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span><span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="center"></span></div>
 <div class="mono">2026.12.25</div>
-<h1 id="letter-title" tabindex="-1">圣诞快乐呀，宝。</h1>
-<p>居然真的玩完了哈哈哈哈。</p>
-<p>今年我确实有点忙过头了。明年想多跟你出去玩几次，去一些没去过的地方，瞎逛、找吃的，逛累了就回去躺着。</p>
-<p>其实也不一定非要去哪里，在你旁边就挺好的。</p>
-<p>明年继续烦你。爱你！</p>
-<div class="signature">— Lifan<br>P.S. LY = love you.</div>
+<h1 id="letter-title" tabindex="-1">亲爱的宝，圣诞快乐。</h1>
+<p>世界上有那么多人，我们居然认识了彼此，还一起度过了那么多日子。有时候想到这件事，还是觉得很幸运。</p>
+<blockquote class="quotation"><p>我们曾梦见彼此是陌生人，醒来才发现，我们已经是彼此珍爱的人。</p><cite>—— 泰戈尔《飞鸟集》第九首（译自原文）</cite></blockquote>
+<p>今年有很多事情在忙，但我始终很期待和你在一起的时间。希望明年我们能去更多地方，看看那些还没见过的风景；也希望我们能有更多不用赶时间的下午，就安安静静地待在一起。</p>
+<p>很喜欢你。谢谢你出现在我的生活里。</p>
+<p>圣诞快乐，愿你的每一天都能过得开心一点。</p>
+<div class="signature">— Lifan<br>2026 年圣诞节<br>P.S. LY = love you.</div>
 </section>
 </main>
 <script>
 const byId=id=>document.getElementById(id);
 const stages=['stage1','stage2','stage3','letter'];
 const titles=['stage1-title','stage2-title','stage3-title','letter-title'];
-let current=0;
+let current=-1;
+let pending=null, timer=null;
+const builds=[
+ {title:'启动圣诞项目',logs:[[0,'$ git log --oneline'],[12,'写一张贺卡'],[26,'又跑去改网站'],[44,'加一个彩蛋……变成三关'],[67,'算了，连 loading 都做了'],[92,'预计工作量：小改一下。实际：别问。'],[100,'OK，终于能打开了。']]},
+ {title:'正在处理花朵数据',logs:[[0,'$ run flower_count'],[24,'读取明信片……'],[58,'过滤背面的白花，数量有点离谱'],[86,'粉色花朵：匹配成功'],[100,'通过第一关。']]},
+ {title:'正在解码圣诞节',logs:[[0,'$ decode 1225'],[25,'读取圣诞邮戳……'],[57,'只有两个字母，为什么还需要 loading'],[91,'因为你男朋友很无聊。'],[100,'解码成功。']]},
+ {title:'正在准备情书',logs:[[0,'$ open christmas_letter'],[16,'连接男朋友的大脑……'],[35,'检测到过量废话'],[58,'正在删掉那些很肉麻的话'],[83,'提取一句人话……'],[99,'99% 这回真不是卡住了'],[100,'好啦，不闹了。']]}
+];
 function show(index){
  current=index;
+ byId('loading').hidden=true;
+ byId('progress').hidden=false;
  stages.forEach((id,i)=>{byId(id).hidden=i!==index});
  byId('progress').querySelectorAll('span').forEach((span,i)=>span.classList.toggle('done',i<index));
  byId('progress').setAttribute('aria-label',index===3?'三关全部完成':'第 '+(index+1)+' 关，共 3 关');
  byId(titles[index]).focus();
 }
+function finishLoad(){
+ if(pending===null)return;
+ clearTimeout(timer);
+ const target=pending;
+ pending=null;
+ show(target);
+}
+function beginLoad(index){
+ clearTimeout(timer);
+ pending=index;
+ current=-1;
+ stages.forEach(id=>{byId(id).hidden=true});
+ byId('progress').hidden=true;
+ byId('loading').hidden=false;
+ byId('loading-title').textContent=builds[index].title;
+ byId('load-log').replaceChildren();
+ byId('loading-title').focus();
+ let step=0;
+ function next(){
+  if(pending!==index)return;
+  const [percent,line]=builds[index].logs[step++];
+  const logLine=document.createElement('p');
+  logLine.textContent=line;
+  byId('load-log').appendChild(logLine);
+  byId('loading-fill').style.width=percent+'%';
+  byId('load-percent').textContent=percent+'%';
+  byId('loading-track').setAttribute('aria-valuenow',String(percent));
+  timer=setTimeout(step<builds[index].logs.length?next:finishLoad,percent===100?650:index===3?1000:820);
+ }
+ next();
+}
+byId('skip-load').addEventListener('click',finishLoad);
 function bindForm(formId,inputId,feedbackId,index,correct,hint){
  const input=byId(inputId);
  byId(formId).addEventListener('submit',event=>{
@@ -109,7 +168,7 @@ function bindForm(formId,inputId,feedbackId,index,correct,hint){
   if(current!==index)return;
   if(correct(input.value)){
    byId(feedbackId).textContent='';
-   show(index+1);
+   beginLoad(index+1);
   }else{
    byId(feedbackId).textContent=hint;
    input.select();
@@ -120,9 +179,10 @@ bindForm('flowers','flower-answer','flower-feedback',0,value=>Number(value.trim(
 bindForm('cipher','cipher-answer','cipher-feedback',1,value=>value.toUpperCase().replace(/\s/g,'')==='LY','把 12 和 25 分别换成字母表里对应的字母。');
 document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{
  if(current!==2)return;
- if(button.dataset.choice==='gold')show(3);
+ if(button.dataset.choice==='gold')beginLoad(3);
  else byId('gift-feedback').textContent='不对，再看看红盒和绿盒的话，刚好互相矛盾哦。';
 }));
+beginLoad(0);
 </script>
 </body>
 </html>
