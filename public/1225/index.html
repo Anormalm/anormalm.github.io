@@ -57,7 +57,7 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 <main>
 <div class="progress" id="progress" aria-label="第 1 关，共 3 关"><span></span><span></span><span></span></div>
 <section id="loading" class="loading-panel" aria-labelledby="loading-title" hidden>
-<div class="mono">1225.EXE</div>
+<div class="mono">FOX · 1225</div>
 <h1 id="loading-title" tabindex="-1">正在启动……</h1>
 <div class="terminal" id="load-log" role="log" aria-live="polite" aria-relevant="additions"></div>
 <div class="loading-track" id="loading-track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loading-fill" class="loading-fill"></div></div>
@@ -112,10 +112,10 @@ const titles=['stage1-title','stage2-title','stage3-title','letter-title'];
 let current=-1;
 let pending=null, timer=null;
 const builds=[
- {title:'启动圣诞项目',logs:[[0,'$ git log --oneline'],[25,'写了张贺卡'],[50,'又改了一晚上网站'],[85,'小改一下 (骗人的)'],[100,'READY']]},
- {title:'校验贺卡',logs:[[0,'$ run flower_count'],[50,'忽略背面白花……'],[100,'PASS']]},
- {title:'正在解码',logs:[[0,'$ decode 1225'],[50,'LY → ...'],[100,'LOVE YOU']]},
- {title:'正在打开信',logs:[[0,'$ open christmas_letter'],[30,'删除 AI 废话……'],[65,'找到去年的照片'],[99,'99% 真的没卡住'],[100,'FOR ZEPHYR']]}
+ {title:'等一下啊……',logs:[[0,'本来只是想写张贺卡的'],[23,'后来又想，要不弄个网站吧'],[47,'然后就改着改着改成这样了哈哈哈'],[76,'我看一下还有没有 bug'],[100,'好了宝宝，进来吧']]},
+ {title:'哈哈哈答对啦',logs:[[0,'你不会真的去数了背面吧'],[45,'我还特地留着这个梗哈哈哈'],[80,'等我一下，下一个来了'],[100,'好啦']]},
+ {title:'嘿嘿',logs:[[0,'这个暗号应该不难猜吧'],[35,'好吧，就是想让你亲手打出来嘛'],[70,'别走别走，还有一个'],[100,'最后一关！']]},
+ {title:'等等，最后一下',logs:[[0,'我去翻一下去年的照片'],[28,'找到了，画质还是那么抽象哈哈哈'],[60,'等我把想说的话排好'],[90,'好了，这次真的不闹了'],[100,'圣诞快乐，Zephyr.']]}
 ];
 function show(index){
  current=index;
