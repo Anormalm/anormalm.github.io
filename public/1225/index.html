@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf4ec">
+<title>1225 · A tiny anomaly</title>
+<style>
+:root{color-scheme:light;--ink:#30343c;--paper:#fffdf7;--pink:#a74d68;--line:#edc5ce;--muted:#72666b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#faf4ec;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+main{position:relative;box-sizing:border-box;width:min(100%,470px);background:var(--paper);border:2px solid var(--line);border-radius:24px 19px 26px 20px;padding:clamp(24px,7vw,44px);box-shadow:8px 9px 0 #e9d3d1}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;font-size:12px;color:var(--pink)}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.4;letter-spacing:-.03em;margin:12px 0 22px}
+p{margin:14px 0}
+form{margin-top:26px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+.controls{display:flex;align-items:stretch;gap:10px}
+input,button{font:inherit;min-height:50px;border-radius:10px}
+input{width:100%;min-width:0;background:#fff;border:1px solid #bda6ad;font-size:20px;padding:8px 13px;color:var(--ink)}
+button{border:1px solid var(--pink);background:var(--pink);color:white;padding:9px 16px;font-weight:650;white-space:nowrap;cursor:pointer}
+button:hover{background:#883a53}button:focus-visible,input:focus-visible{outline:3px solid #5c738e;outline-offset:3px}
+#feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
+#letter{animation:arrive .5s ease-out}
+#letter h1{color:var(--pink)}
+.signature{font-family:ui-monospace,monospace;text-align:right;color:var(--muted);margin-top:30px;font-size:13px}
+.flower{width:46px;height:46px;position:relative;margin:0 0 14px 0;transform:rotate(-12deg)}
+.petal{position:absolute;left:17px;top:3px;width:12px;height:20px;background:#e7a6b7;border-radius:50%;transform-origin:6px 20px;transform:rotate(calc(var(--i)*51.42857deg))}
+.center{position:absolute;left:19px;top:19px;width:8px;height:8px;background:#617f9e;border-radius:50%}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#letter{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="gate" aria-labelledby="gate-title">
+<div class="mono">ANORMALM / 1225</div>
+<h1 id="gate-title">发现一份<br>未公开的档案。</h1>
+<p>收件人：现在拿着一张明信片的某位女士。</p>
+<form id="unlock">
+<label for="key">卡片上开了几朵花？</label>
+<div class="controls"><input id="key" name="key" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="feedback"><button type="submit">解密</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+</form>
+<noscript>这份小谜题需要开启 JavaScript。</noscript>
+</section>
+<section id="letter" aria-labelledby="letter-title" hidden>
+<div class="flower" aria-hidden="true"><span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span><span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="center"></span></div>
+<div class="mono">ACCESS GRANTED · 2026.12.25</div>
+<h1 id="letter-title" tabindex="-1">你是我的例外。</h1>
+<p>我总想让一切变得更快、更好、更有意义。<br>唯独和你在一起的时候，<br>我想把效率降到最低。</p>
+<p>想和你坐很久的车，走错几条路，在陌生的城市里寻找一家好吃的小店。</p>
+<p>如果人生真有什么最优解，<br>我希望那不是一个地方，<br>而是和你一起走下去。</p>
+<p>圣诞快乐，宝贝。</p>
+<div class="signature">— Lifan<br>此异常将永久保留。</div>
+</section>
+</main>
+<script>
+const form=document.getElementById('unlock');
+const input=document.getElementById('key');
+const feedback=document.getElementById('feedback');
+form.addEventListener('submit',function(event){
+ event.preventDefault();
+ if(Number(input.value.trim())===7){
+  document.getElementById('gate').hidden=true;
+  document.getElementById('letter').hidden=false;
+  document.getElementById('letter-title').focus();
+ }else{
+  feedback.textContent='解密失败。再数数，花瓣不算哦。';
+  input.select();
+ }
+});
+</script>
+</body>
+</html>
