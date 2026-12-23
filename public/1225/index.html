@@ -23,7 +23,7 @@ input,button{font:inherit;min-height:50px;border-radius:10px}
 input{width:100%;min-width:0;background:#fff;border:1px solid #bda6ad;font-size:20px;padding:8px 13px;color:var(--ink)}
 button{border:1px solid var(--pink);background:var(--pink);color:white;padding:9px 16px;font-weight:650;white-space:nowrap;cursor:pointer}
 button:hover{background:#792631}button:focus-visible,input:focus-visible{outline:3px solid #5c738e;outline-offset:3px}
-#feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
+#feedback,.feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
 #letter{animation:arrive .5s ease-out}
 #letter h1{color:var(--pink)}
 .signature{font-family:ui-monospace,monospace;text-align:right;color:var(--muted);margin-top:30px;font-size:13px}
@@ -33,46 +33,96 @@ button:hover{background:#792631}button:focus-visible,input:focus-visible{outline
 @keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#letter{animation:none}}
 [hidden]{display:none!important}
+
+.progress{display:flex;gap:6px;margin:0 0 20px}.progress span{height:4px;flex:1;background:#e7dac9;border-radius:8px}.progress span.done{background:#9b3444}.panel:not([hidden]){animation:arrive .3s ease-out}
+.cipher{display:flex;justify-content:center;gap:14px;margin:20px 0}.cipher span{display:grid;place-items:center;width:90px;height:86px;border:1px dashed #bda590;border-radius:11px;background:#fff6e7;font:600 32px ui-monospace,monospace;color:#9b3444}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
+.gifts{display:grid;gap:12px;margin:22px 0 0}.gift{display:flex;align-items:center;gap:15px;text-align:left;width:100%;background:#fffdf8;border:1px solid #d9c9b6;color:var(--ink);white-space:normal;padding:14px 15px}.gift:hover{background:#f5ecdc}.gift:focus-visible{outline:3px solid #5c738e}
+.package{position:relative;flex:0 0 46px;height:40px;border-radius:4px;background:var(--wrap)}.package:before{content:'';position:absolute;left:19px;top:0;width:8px;height:40px;background:#f6e6ba}.package:after{content:'';position:absolute;left:0;top:16px;width:46px;height:7px;background:#f6e6ba}.gift strong{display:block;font-size:15px}.gift small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
 <main>
-<section id="gate" aria-labelledby="gate-title">
-<div class="mono">NORTH POLE POST / 1225</div>
-<h1 id="gate-title">贺卡的第二页。</h1>
-<p>嘿嘿，真找过来了啊。</p>
-<form id="unlock">
-<label for="key">先数一下卡上有几朵花。</label>
-<div class="controls"><input id="key" name="key" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="feedback"><button type="submit">签收</button></div>
-<p id="feedback" role="status" aria-live="polite"></p>
+<div class="progress" id="progress" aria-label="第 1 关，共 3 关"><span></span><span></span><span></span></div>
+<section id="stage1" class="panel" aria-labelledby="stage1-title">
+<div class="mono">1225 / 01</div>
+<h1 id="stage1-title" tabindex="-1">哈哈哈哈，真找来了。</h1>
+<p>有三关。放心，不会考高数。</p>
+<form id="flowers">
+<label for="flower-answer">卡片上一共有几朵花？</label>
+<div class="controls"><input id="flower-answer" inputmode="numeric" type="text" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="flower-feedback"><button type="submit">下一关</button></div>
+<p class="feedback" id="flower-feedback" role="status" aria-live="polite"></p>
 </form>
-<noscript>这份小谜题需要开启 JavaScript。</noscript>
+<noscript>需要开启 JavaScript 才能玩哦。</noscript>
 </section>
-<section id="letter" aria-labelledby="letter-title" hidden>
+<section id="stage2" class="panel" aria-labelledby="stage2-title" hidden>
+<div class="mono">1225 / 02</div>
+<h1 id="stage2-title" tabindex="-1">12.25</h1>
+<p>这两个数字除了圣诞节，还能拼出什么？</p>
+<div class="cipher" aria-hidden="true"><span>12</span><span>25</span></div>
+<p class="hint">A = 1，B = 2，C = 3……</p>
+<form id="cipher">
+<label for="cipher-answer">两个英文字母。</label>
+<div class="controls"><input id="cipher-answer" type="text" autocomplete="off" autocapitalize="characters" maxlength="6" placeholder="??" required aria-describedby="cipher-feedback"><button type="submit">下一关</button></div>
+<p class="feedback" id="cipher-feedback" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="stage3" class="panel" aria-labelledby="stage3-title" hidden>
+<div class="mono">1225 / 03</div>
+<h1 id="stage3-title" tabindex="-1">最后一下！</h1>
+<p>我把剩下的话塞进了其中一个礼盒。三张便签里，只有一句是真的。</p>
+<div class="gifts" aria-label="选择礼盒">
+<button type="button" class="gift" data-choice="red"><span class="package" style="--wrap:#a23e4e" aria-hidden="true"></span><span><strong>红盒</strong><small>「不在红盒里。」</small></span></button>
+<button type="button" class="gift" data-choice="green"><span class="package" style="--wrap:#315d49" aria-hidden="true"></span><span><strong>绿盒</strong><small>「在红盒里。」</small></span></button>
+<button type="button" class="gift" data-choice="gold"><span class="package" style="--wrap:#bc8944" aria-hidden="true"></span><span><strong>金盒</strong><small>「不在金盒里。」</small></span></button>
+</div>
+<p class="feedback" id="gift-feedback" role="status" aria-live="polite"></p>
+</section>
+<section id="letter" class="panel" aria-labelledby="letter-title" hidden>
 <div class="flower" aria-hidden="true"><span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span><span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="center"></span></div>
-<div class="mono">DELIVERED · 2026.12.25</div>
-<h1 id="letter-title" tabindex="-1">圣诞快乐呀，宝贝。</h1>
-<p>今年忙了好多乱七八糟的东西。但说实话，有时候我最期待的就是跟你出去玩。</p>
-<p>以后还想跟你去好多地方，吃好多好吃的。也想有很多很多不用赶时间的日子，跟你待在一起，什么都不干也行。</p>
-<p>明年也一起过圣诞吧。爱你。</p>
-<div class="signature">— 你的笨蛋男朋友</div>
+<div class="mono">2026.12.25</div>
+<h1 id="letter-title" tabindex="-1">圣诞快乐呀，宝。</h1>
+<p>居然真的玩完了哈哈哈哈。</p>
+<p>今年我确实有点忙过头了。明年想多跟你出去玩几次，去一些没去过的地方，瞎逛、找吃的，逛累了就回去躺着。</p>
+<p>其实也不一定非要去哪里，在你旁边就挺好的。</p>
+<p>明年继续烦你。爱你！</p>
+<div class="signature">— Lifan<br>P.S. LY = love you.</div>
 </section>
 </main>
 <script>
-const form=document.getElementById('unlock');
-const input=document.getElementById('key');
-const feedback=document.getElementById('feedback');
-form.addEventListener('submit',function(event){
- event.preventDefault();
- if(Number(input.value.trim())===7){
-  document.getElementById('gate').hidden=true;
-  document.getElementById('letter').hidden=false;
-  document.getElementById('letter-title').focus();
- }else{
-  feedback.textContent='不是，你不会真在数背面吧哈哈哈。数粉色的！';
-  input.select();
- }
-});
+const byId=id=>document.getElementById(id);
+const stages=['stage1','stage2','stage3','letter'];
+const titles=['stage1-title','stage2-title','stage3-title','letter-title'];
+let current=0;
+function show(index){
+ current=index;
+ stages.forEach((id,i)=>{byId(id).hidden=i!==index});
+ byId('progress').querySelectorAll('span').forEach((span,i)=>span.classList.toggle('done',i<index));
+ byId('progress').setAttribute('aria-label',index===3?'三关全部完成':'第 '+(index+1)+' 关，共 3 关');
+ byId(titles[index]).focus();
+}
+function bindForm(formId,inputId,feedbackId,index,correct,hint){
+ const input=byId(inputId);
+ byId(formId).addEventListener('submit',event=>{
+  event.preventDefault();
+  if(current!==index)return;
+  if(correct(input.value)){
+   byId(feedbackId).textContent='';
+   show(index+1);
+  }else{
+   byId(feedbackId).textContent=hint;
+   input.select();
+  }
+ });
+}
+bindForm('flowers','flower-answer','flower-feedback',0,value=>Number(value.trim())===7,'不是，你不会真在数背面吧哈哈哈。数粉色的！');
+bindForm('cipher','cipher-answer','cipher-feedback',1,value=>value.toUpperCase().replace(/\s/g,'')==='LY','把 12 和 25 分别换成字母表里对应的字母。');
+document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{
+ if(current!==2)return;
+ if(button.dataset.choice==='gold')show(3);
+ else byId('gift-feedback').textContent='不对，再看看红盒和绿盒的话，刚好互相矛盾哦。';
+}));
 </script>
 </body>
 </html>
