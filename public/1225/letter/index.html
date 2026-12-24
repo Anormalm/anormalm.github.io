@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#101f22">
 <title>For Zephyr · 1225</title>
+<link rel="stylesheet" href="/1225/art.css">
 <style>
 :root{color-scheme:light;--paper:#fff9ec;--ink:#34352f;--muted:#6e695d;--red:#9b3946;--night:#101f22}
 *{box-sizing:border-box}
@@ -34,12 +35,27 @@ blockquote p{margin:0!important;font-size:1.04em}cite{font:12px/1.8 system-ui,sa
 .memory-photo figcaption{color:#847568;font:13px/1.6 system-ui,sans-serif;margin-top:10px}
 .tail-quote{border-left:0;background:#f7e6e3;border-radius:5px;padding:20px 19px;color:#913c49;line-height:2;margin:34px 0}
 .tail-quote cite{display:block;margin-top:11px;text-align:right;color:#8c5f5e}
+
+main{max-width:740px;padding-top:clamp(14px,5vw,42px)}
+article{background:radial-gradient(ellipse at 18% 5%,#fffdf6,#fff9ec 70%,#f4e8d8);border-radius:20px;animation:letter-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+article:before{height:0}
+.letter-hero{height:clamp(228px,55vw,350px);position:relative;margin:calc(-1 * clamp(27px,7vw,68px)) calc(-1 * clamp(27px,7vw,68px)) 32px;overflow:hidden;isolation:isolate;background:#33483e}
+.letter-hero:before{content:"";position:absolute;inset:0;background:var(--scene-together) center 44%/cover;animation:letter-zoom 14s ease-in-out infinite alternate}
+.letter-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#302c2733,transparent 45%);pointer-events:none}
+.letter-snow{position:absolute;inset:0;background-image:radial-gradient(circle,#fff9edb8 0 1px,transparent 2px),radial-gradient(circle,#fff9ed7a 0 1.5px,transparent 2px);background-size:71px 82px,113px 124px;animation:letter-snow 9s linear infinite;pointer-events:none}
+h1{margin-bottom:22px;font-style:italic}
+@keyframes letter-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes letter-zoom{from{transform:scale(1.01)}to{transform:scale(1.08)}}
+@keyframes letter-snow{to{background-position:71px 164px,-113px 248px}}
+@media(prefers-reduced-motion:reduce){article,.letter-hero:before,.letter-snow{animation:none}}
+@media print{.letter-hero{display:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><span>只写给你</span><span>25.12.2026</span></div>
+
 <article aria-labelledby="title">
+<div class="letter-hero" role="img" aria-label="狐狸和企鹅挨在一起看窗外飘雪"><div class="letter-snow" aria-hidden="true"></div></div>
 
 <h1 id="title">For Zephyr</h1>
 <div class="letter">
