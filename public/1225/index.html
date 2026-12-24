@@ -2,185 +2,192 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#183e35">
-<title>北极邮局 · 1225</title>
+<meta name="theme-color" content="#182825">
+<title>Zephyr · Christmas</title>
+<link rel="stylesheet" href="/1225/art.css">
 <style>
-:root{color-scheme:light;--ink:#263d34;--paper:#fffaf0;--pink:#9b3444;--line:#ead8c3;--muted:#6c645a}
+:root{color-scheme:light;--ink:#3d433a;--paper:#fcf6eb;--berry:#973c48;--pine:#253f36}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 10% 14%,#ffffff35 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#ffffff28 0 2px,transparent 3px),#183e35;background-size:73px 79px,113px 107px,auto;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
-main{position:relative;box-sizing:border-box;width:min(100%,470px);background:var(--paper);border:2px solid var(--line);border-radius:24px 19px 26px 20px;padding:clamp(24px,7vw,44px);box-shadow:0 14px 40px #071e16a0;overflow:hidden}
-main:before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(135deg,#9b3444 0 13px,#fffaf0 13px 26px,#28594a 26px 39px,#fffaf0 39px 52px)}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;font-size:12px;color:var(--pink)}
-h1{font-size:clamp(24px,6vw,34px);line-height:1.4;letter-spacing:-.03em;margin:12px 0 22px}
-p{margin:14px 0}
-form{margin-top:26px}
-label{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
-.controls{display:flex;align-items:stretch;gap:10px}
-input,button{font:inherit;min-height:50px;border-radius:10px}
-input{width:100%;min-width:0;background:#fff;border:1px solid #bda6ad;font-size:20px;padding:8px 13px;color:var(--ink)}
-button{border:1px solid var(--pink);background:var(--pink);color:white;padding:9px 16px;font-weight:650;white-space:nowrap;cursor:pointer}
-button:hover{background:#792631}button:focus-visible,input:focus-visible{outline:3px solid #5c738e;outline-offset:3px}
-#feedback,.feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
-#letter{animation:arrive .5s ease-out}
-#letter h1{color:var(--pink)}
-.signature{font-family:ui-monospace,monospace;text-align:right;color:var(--muted);margin-top:30px;font-size:13px}
-.flower{width:46px;height:46px;position:relative;margin:0 0 14px 0;transform:rotate(-12deg)}
-.petal{position:absolute;left:17px;top:3px;width:12px;height:20px;background:#e7a6b7;border-radius:50%;transform-origin:6px 20px;transform:rotate(calc(var(--i)*51.42857deg))}
-.center{position:absolute;left:19px;top:19px;width:8px;height:8px;background:#617f9e;border-radius:50%}
-@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#letter{animation:none}}
+html{min-height:100%;background:#162c29}
+body{margin:0;min-height:100vh;min-height:100svh;padding:clamp(12px,3vw,30px);display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#43594b 0%,#223932 44%,#142823 86%);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #bc8d50;outline-offset:4px}
 [hidden]{display:none!important}
-
-.progress{display:flex;gap:6px;margin:0 0 20px}.progress span{height:4px;flex:1;background:#e7dac9;border-radius:8px}.progress span.done{background:#9b3444}.panel:not([hidden]){animation:arrive .3s ease-out}
-.cipher{display:flex;justify-content:center;gap:14px;margin:20px 0}.cipher span{display:grid;place-items:center;width:90px;height:86px;border:1px dashed #bda590;border-radius:11px;background:#fff6e7;font:600 32px ui-monospace,monospace;color:#9b3444}
-.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
-.feedback{min-height:1.8em;color:#98435e;font-size:13px;margin:9px 0 0}
-.gifts{display:grid;gap:12px;margin:22px 0 0}.gift{display:flex;align-items:center;gap:15px;text-align:left;width:100%;background:#fffdf8;border:1px solid #d9c9b6;color:var(--ink);white-space:normal;padding:14px 15px}.gift:hover{background:#f5ecdc}.gift:focus-visible{outline:3px solid #5c738e}
-.package{position:relative;flex:0 0 46px;height:40px;border-radius:4px;background:var(--wrap)}.package:before{content:'';position:absolute;left:19px;top:0;width:8px;height:40px;background:#f6e6ba}.package:after{content:'';position:absolute;left:0;top:16px;width:46px;height:7px;background:#f6e6ba}.gift strong{display:block;font-size:15px}.gift small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6}
-
-.loading-panel{min-height:280px;display:flex;flex-direction:column;justify-content:center;animation:arrive .3s ease-out}
-.terminal{margin:18px 0 16px;background:#1e352e;border-radius:9px;padding:15px 13px;color:#e9f5e4;min-height:156px;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
-.terminal p{margin:3px 0}.terminal p:last-child{color:#fff0cd}.terminal p:not(:last-child){color:#b9d0bc}
-.loading-track{height:8px;border-radius:20px;background:#e7dacc;overflow:hidden}.loading-fill{width:0%;height:100%;background:#9b3444;transition:width .35s ease;border-radius:20px}
-.load-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font:12px/1.6 ui-monospace,monospace;color:var(--muted)}
-.skip{border:0;background:transparent;color:var(--muted);font-size:12px;min-height:44px;cursor:pointer;text-decoration:underline;padding:8px 0 8px 12px}.skip:hover{background:transparent;color:var(--ink)}
-.quotation{border-left:2px solid #bd8f77;margin:20px 0;padding:4px 0 4px 15px;color:#5d5247;font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
-.quotation p{margin:0 0 8px}.quotation cite{font:12px/1.6 system-ui,sans-serif;color:var(--muted);font-style:normal}.quotation a{color:inherit;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.loading-fill{transition:none}.loading-panel{animation:none}}
-.next-letter{display:block;text-align:center;border-radius:10px;background:#9b3444;color:#fff;padding:11px 15px;text-decoration:none;font-weight:650;margin-top:18px}.next-letter:hover{background:#792631}.next-letter:focus-visible{outline:3px solid #5c738e;outline-offset:3px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.flake{position:absolute;left:var(--x);top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fffcf0;opacity:var(--o);animation:snowfall var(--duration) var(--delay) linear infinite;box-shadow:0 0 8px #fff7d899}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0)}100%{transform:translate3d(var(--drift),calc(100vh + 30px),0)}}
+.book{width:min(100%,940px);border-radius:22px;overflow:hidden;background:var(--paper);box-shadow:0 28px 75px #0b1817b0,0 0 0 1px #e8e2cc38;position:relative;z-index:2}
+.spread{display:grid;grid-template-columns:1.25fr 1fr;min-height:512px}
+.art{position:relative;min-height:100%;isolation:isolate;overflow:hidden;background:#334b41}
+.scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .75s ease-in-out;transform:scale(1.06)}
+.scene.active{opacity:1;animation:living-scene 13s ease-in-out infinite alternate}
+.scene-post{background-image:var(--scene-post)}.scene-desk{background-image:var(--scene-desk)}.scene-stars{background-image:var(--scene-stars)}.scene-gifts{background-image:var(--scene-gifts)}.scene-together{background-image:var(--scene-together)}
+@keyframes living-scene{from{transform:scale(1.025)}to{transform:scale(1.12) translate(-1%,-1%)}}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#14252244,transparent 35%);pointer-events:none;z-index:1}
+.shimmer{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffdcb0;box-shadow:0 0 12px 3px #ffe5a89f;top:var(--y);left:var(--x);z-index:2;animation:twinkle var(--speed) ease-in-out var(--delay) infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.09;transform:scale(.5)}50%{opacity:.75;transform:scale(1.25)}}
+.paper{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vw,48px);min-height:440px;background:radial-gradient(ellipse at 12% 10%,#fffdf8 0%,#fcf6eb 62%,#f1e5d2 100%)}
+.paper:before{content:"";position:absolute;inset:8px;border-radius:15px;border:1px solid #cfbfaa55;pointer-events:none}
+.panel{position:relative;z-index:1;margin:auto 0;animation:paper-in .45s cubic-bezier(.22,.7,.2,1) both}
+@keyframes paper-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+h1{font:500 clamp(27px,4.8vw,42px)/1.25 Georgia,"Songti SC","Noto Serif SC",serif;letter-spacing:.015em;margin:0 0 26px;color:var(--ink);text-align:center}
+#intro-title{font-style:italic;font-size:clamp(45px,7vw,66px);color:var(--berry);margin:0 0 18px}
+.center{text-align:center}
+.action{width:100%;max-width:250px;border:0;border-radius:24px;background:var(--berry);color:#fff8e9;padding:13px 24px;min-height:48px;font-weight:600;box-shadow:0 5px 13px #8b3a3930;transition:transform .18s,background .18s;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.action:hover{background:#79343c;transform:translateY(-2px)}
+.action:active{transform:scale(.98)}
+.action:disabled{opacity:.5;cursor:default;transform:none}
+.arrow{display:inline-block;font-size:21px;line-height:1}
+.envelope{width:88px;aspect-ratio:1.48;position:relative;margin:0 auto 26px;background:#f4d6c5;border:1px solid #c39480;border-radius:5px;box-shadow:0 8px 18px #91624825;perspective:500px;animation:float 3.4s ease-in-out infinite}
+.envelope:before{content:"";position:absolute;inset:0;background:#fff0df;clip-path:polygon(0 100%,50% 43%,100% 100%);z-index:3;border-radius:4px}
+.envelope:after{content:"";position:absolute;inset:0;background:#eac2b3;clip-path:polygon(0 0,50% 62%,100% 0);transform-origin:top;z-index:4}
+.seal{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e08a86,#b2535b 65%,#8d3e46);left:50%;top:51%;transform:translate(-50%,-50%);z-index:5;box-shadow:0 2px 3px #6e393c55}
+.seal:before{content:"";position:absolute;inset:5px;border:1px solid #f2bbb0;border-radius:50%}
+.sheet{position:absolute;inset:4px 8px;background:#fffaf0;border:1px solid #e2c7b2;border-radius:3px;z-index:2;transition:transform 1s ease}
+.envelope.fly{animation:fly-in .9s cubic-bezier(.21,.8,.2,1) both}
+.envelope.open:after{animation:unfold .7s .1s forwards}
+.envelope.open .seal{animation:break-seal .35s forwards}
+.envelope.open .sheet{animation:letter-rise .75s .49s forwards}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes fly-in{0%{transform:translate(-70px,25px) rotate(-15deg) scale(.65);opacity:0}100%{transform:translateY(0) rotate(0);opacity:1}}
+@keyframes unfold{to{transform:rotateX(170deg);z-index:1}}
+@keyframes break-seal{to{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+@keyframes letter-rise{to{transform:translateY(-45%)}}
+.controls{display:flex;justify-content:center;gap:8px;max-width:310px;margin:auto}
+input{background:#fffdf8;border:1px solid #c7b7a2;color:var(--ink);width:100%;min-width:0;height:55px;border-radius:13px;padding:0 17px;text-align:center;font-size:21px;line-height:1.2;box-shadow:inset 0 1px 3px #a1826620;transition:border-color .15s}
+input:focus{border-color:#946568;outline:2px solid #dfbbad;outline-offset:1px}
+.submit{padding:0 15px;min-width:55px;border:0;border-radius:13px;color:#fff9ee;background:var(--berry);font-size:23px;font-weight:400}
+.submit:hover{background:#78323e}
+form{margin:0}
+.wrong{animation:shake .36s cubic-bezier(.36,.07,.19,.97);border-color:#b45564!important}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#stage2-title{font-feature-settings:"lnum";font-size:clamp(54px,9vw,82px);letter-spacing:-.06em;margin:0 0 22px;color:var(--berry)}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.gift{border:1px solid #dcc9b4;border-radius:12px;background:#fffaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 5px;min-width:0;min-height:127px;color:var(--ink);box-shadow:0 4px 14px #71553f09;font-size:13px;line-height:1.4;transition:transform .2s,border-color .2s;position:relative}
+.gift:hover{transform:translateY(-4px);border-color:#bc9a7c}
+.gift:active{transform:scale(.98)}
+.package{width:48px;height:48px;position:relative;margin:6px 0 15px;isolation:isolate;filter:drop-shadow(0 5px 3px #62513a20)}
+.gift-body{position:absolute;inset:12px 2px 0;background:var(--wrap);border-radius:3px}
+.gift-body:after{content:"";position:absolute;inset:0 41%;background:#f2d7a1}
+.gift-lid{position:absolute;inset:8px -1px auto;height:12px;background:var(--wrap);border-radius:3px;box-shadow:0 2px 1px #0002;z-index:2;transition:transform .5s ease-out}
+.gift-lid:before{content:"";position:absolute;inset:0 41%;background:#f2d7a1}
+.gift-lid:after{content:"";position:absolute;width:27px;height:11px;border:3px solid #f2d7a1;border-radius:80% 80% 35% 35%;left:50%;bottom:9px;transform:translateX(-50%)}
+.gift.opened .gift-lid{transform:translateY(-29px) rotate(13deg)}
+.gift.opened .package:before{content:"";position:absolute;z-index:-1;inset:-12px;background:radial-gradient(ellipse,#fff2a3,transparent 72%);animation:giftglow .6s both}
+@keyframes giftglow{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1.5)}}
+.gift[disabled]{cursor:default}
+.dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:20px 0 0;position:relative;z-index:1}
+.dots span{width:6px;height:6px;background:#d2c3af;border-radius:50%;transition:background .25s,width .25s}
+.dots span.active{background:var(--berry);width:16px;border-radius:9px}
+.dots span.done{background:#6c8978}
+.loading{display:grid;place-items:center;min-height:200px}
+.loading .envelope{margin-bottom:31px}
+.message{font-size:16px;color:#665b4f;min-height:2.6em;text-align:center;margin:0;animation:paper-in .38s both}
+.progress-track{height:3px;width:104px;background:#e3d7c6;overflow:hidden;border-radius:8px;margin:15px auto 0}
+.progress-fill{height:100%;background:#b65562;width:0%;border-radius:8px;transition:width .7s ease}
+.skip{position:absolute;right:14px;bottom:12px;border:0;background:transparent;color:#8a7f70;font-size:24px;min-width:44px;min-height:44px;line-height:1;z-index:2}
+.skip:hover{color:#483e35}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;border:0}
+@media(max-width:680px){
+ body{padding:12px;display:grid;place-items:center}
+ .book{max-width:460px;border-radius:19px}
+ .spread{display:flex;flex-direction:column;min-height:0}
+ .art{min-height:0;height:clamp(212px, min(82vw,39svh),340px)}
+ .scene-post{background-position:center 49%}
+ .paper{min-height:270px;padding:30px 25px 32px}
+ h1{font-size:31px;margin-bottom:21px}
+ #intro-title{font-size:49px;margin-bottom:12px}
+ .envelope{margin-bottom:19px;width:79px}
+ .gift-grid{gap:7px}.gift{min-height:117px;padding:10px 3px;font-size:12px}
+ .dots{margin-top:18px}
+ .loading{min-height:174px}
+}
+@media(max-width:350px){body{padding:8px}.paper{padding:24px 16px}.art{height:210px}.gift-grid{gap:5px}.package{width:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.snow,.shimmer{display:none}}
 </style>
 </head>
 <body>
-<main>
-<div class="progress" id="progress" aria-label="第 1 关，共 3 关"><span></span><span></span><span></span></div>
-<section id="loading" class="loading-panel" aria-labelledby="loading-title" hidden>
-<div class="mono">FOX · 1225</div>
-<h1 id="loading-title" tabindex="-1">正在启动……</h1>
-<div class="terminal" id="load-log" role="log" aria-live="polite" aria-relevant="additions"></div>
-<div class="loading-track" id="loading-track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loading-fill" class="loading-fill"></div></div>
-<div class="load-footer"><span id="load-percent">0%</span><button type="button" class="skip" id="skip-load">跳过加载</button></div>
-</section>
-<section id="stage1" class="panel" aria-labelledby="stage1-title">
-<div class="mono">USAGE RESTORED / 1225</div>
-<h1 id="stage1-title" tabindex="-1">Welcome back, Zephyr.</h1>
-<p>额度已续。三道题，别找我作弊。</p>
-<form id="flowers">
-<label for="flower-answer">卡片上一共有几朵花？</label>
-<div class="controls"><input id="flower-answer" inputmode="numeric" type="text" pattern="[0-9]+" autocomplete="off" placeholder="?" required aria-describedby="flower-feedback"><button type="submit">下一关</button></div>
-<p class="feedback" id="flower-feedback" role="status" aria-live="polite"></p>
-</form>
-<noscript>需要开启 JavaScript 才能玩哦。</noscript>
-</section>
-<section id="stage2" class="panel" aria-labelledby="stage2-title" hidden>
-<div class="mono">1225 / 02</div>
-<h1 id="stage2-title" tabindex="-1">12.25</h1>
-<p>把数字换成字母，再还原成一句话。</p>
-<div class="cipher" aria-hidden="true"><span>12</span><span>25</span></div>
-<p class="hint">A = 1，B = 2，C = 3……</p>
-<form id="cipher">
-<label for="cipher-answer">两个英文单词。</label>
-<div class="controls"><input id="cipher-answer" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Your answer" required aria-describedby="cipher-feedback"><button type="submit">下一关</button></div>
-<p class="feedback" id="cipher-feedback" role="status" aria-live="polite"></p>
-</form>
-</section>
-<section id="stage3" class="panel" aria-labelledby="stage3-title" hidden>
-<div class="mono">1225 / 03</div>
-<h1 id="stage3-title" tabindex="-1">最后一下！</h1>
-<p>信在一个礼盒里。三张便签，只有一句是真的。</p>
-<div class="gifts" aria-label="选择礼盒">
-<button type="button" class="gift" data-choice="red"><span class="package" style="--wrap:#a23e4e" aria-hidden="true"></span><span><strong>红盒</strong><small>「不在红盒里。」</small></span></button>
-<button type="button" class="gift" data-choice="green"><span class="package" style="--wrap:#315d49" aria-hidden="true"></span><span><strong>绿盒</strong><small>「在红盒里。」</small></span></button>
-<button type="button" class="gift" data-choice="gold"><span class="package" style="--wrap:#bc8944" aria-hidden="true"></span><span><strong>金盒</strong><small>「不在金盒里。」</small></span></button>
-</div>
-<p class="feedback" id="gift-feedback" role="status" aria-live="polite"></p>
-</section>
-<section id="letter" class="panel" aria-labelledby="letter-title" hidden>
-<div class="mono">1225 / FOR ZEPHYR</div>
-<h1 id="letter-title" tabindex="-1">好啦，不闹了。</h1>
-
-<p>Zephyr，剩下的话认真写了。</p>
-<a class="next-letter" href="/1225/letter/">打开信</a>
-</section>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="book">
+ <div class="spread">
+  <div class="art" role="img" id="art" aria-label="雪中的狐狸和企鹅">
+   <div class="scene scene-post active" id="scene-post"></div>
+   <div class="scene scene-desk" id="scene-desk"></div>
+   <div class="scene scene-stars" id="scene-stars"></div>
+   <div class="scene scene-gifts" id="scene-gifts"></div>
+   <div class="scene scene-together" id="scene-together"></div>
+   <i class="shimmer" style="--x:19%;--y:25%;--speed:4.5s;--delay:-1s" aria-hidden="true"></i>
+   <i class="shimmer" style="--x:72%;--y:20%;--speed:5.1s;--delay:-2.9s" aria-hidden="true"></i>
+   <i class="shimmer" style="--x:83%;--y:58%;--speed:6.3s;--delay:-.5s" aria-hidden="true"></i>
+  </div>
+  <div class="paper">
+   <section id="intro" class="panel center" aria-labelledby="intro-title">
+    <div class="envelope" aria-hidden="true"><div class="sheet"></div><div class="seal"></div></div>
+    <h1 id="intro-title">Zephyr.</h1>
+    <button type="button" class="action" id="start">打开 <span class="arrow" aria-hidden="true">↗</span></button>
+   </section>
+   <section id="stage1" class="panel" aria-labelledby="stage1-title" hidden>
+    <h1 id="stage1-title" tabindex="-1">几朵花？</h1>
+    <form id="flowers">
+     <div class="controls"><input aria-label="答案" id="flower-answer" inputmode="numeric" type="text" autocomplete="off" maxlength="4" required><button type="submit" class="submit" aria-label="提交答案">→</button></div>
+    </form>
+   </section>
+   <section id="stage2" class="panel" aria-labelledby="stage2-title" hidden>
+    <h1 id="stage2-title" tabindex="-1">12.25</h1>
+    <form id="cipher">
+     <div class="controls"><input aria-label="答案" id="cipher-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><button type="submit" class="submit" aria-label="提交答案">→</button></div>
+    </form>
+   </section>
+   <section id="stage3" class="panel" aria-labelledby="stage3-title" hidden>
+    <h1 id="stage3-title" tabindex="-1">只有一句真话。</h1>
+    <div class="gift-grid" aria-label="选择礼盒">
+     <button type="button" class="gift" style="--wrap:#ab4855" data-choice="red" aria-label="红盒：不在红盒里"><span class="package" aria-hidden="true"><span class="gift-body"></span><span class="gift-lid"></span></span><span>不在红盒里。</span></button>
+     <button type="button" class="gift" style="--wrap:#4f7968" data-choice="green" aria-label="绿盒：在红盒里"><span class="package" aria-hidden="true"><span class="gift-body"></span><span class="gift-lid"></span></span><span>在红盒里。</span></button>
+     <button type="button" class="gift" style="--wrap:#c79a53" data-choice="gold" aria-label="金盒：不在金盒里"><span class="package" aria-hidden="true"><span class="gift-body"></span><span class="gift-lid"></span></span><span>不在金盒里。</span></button>
+    </div>
+   </section>
+   <section id="loading" class="panel loading" aria-label="正在加载" hidden>
+    <div>
+     <div class="envelope" id="load-envelope" aria-hidden="true"><div class="sheet"></div><div class="seal"></div></div>
+     <p class="message" id="message" aria-live="polite"></p>
+     <div class="progress-track" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="加载进度"><div class="progress-fill" id="fill"></div></div>
+    </div>
+   </section>
+   <div class="dots" id="dots" aria-label="谜题进度" hidden><span></span><span></span><span></span></div>
+   <button class="skip" id="skip-load" type="button" aria-label="跳过动画" hidden>»</button>
+   <p id="feedback" role="status" aria-live="polite" class="sr-only"></p>
+   <noscript>请开启 JavaScript。</noscript>
+  </div>
+ </div>
 </main>
 <script>
 const byId=id=>document.getElementById(id);
-const stages=['stage1','stage2','stage3','letter'];
-const titles=['stage1-title','stage2-title','stage3-title','letter-title'];
-let current=-1;
-let pending=null, timer=null;
-const builds=[
- {title:'等一下啊……',logs:[[0,'本来只是想写张贺卡的'],[23,'后来又想，要不弄个网站吧'],[47,'然后就改着改着改成这样了哈哈哈'],[76,'我看一下还有没有 bug'],[100,'好了宝宝，进来吧']]},
- {title:'哈哈哈答对啦',logs:[[0,'你不会真的去数了背面吧'],[45,'我还特地留着这个梗哈哈哈'],[80,'等我一下，下一个来了'],[100,'好啦']]},
- {title:'嘿嘿',logs:[[0,'这个暗号应该不难猜吧'],[35,'好吧，就是想让你亲手打出来嘛'],[70,'别走别走，还有一个'],[100,'最后一关！']]},
- {title:'等等，最后一下',logs:[[0,'我去翻一下去年的照片'],[28,'找到了，画质还是那么抽象哈哈哈'],[60,'等我把想说的话排好'],[90,'好了，这次真的不闹了'],[100,'圣诞快乐，Zephyr.']]}
-];
-function show(index){
- current=index;
- byId('loading').hidden=true;
- byId('progress').hidden=false;
- stages.forEach((id,i)=>{byId(id).hidden=i!==index});
- byId('progress').querySelectorAll('span').forEach((span,i)=>span.classList.toggle('done',i<index));
- byId('progress').setAttribute('aria-label',index===3?'三关全部完成':'第 '+(index+1)+' 关，共 3 关');
- byId(titles[index]).focus();
- if(index===3)window.location.assign('/1225/letter/');
-}
-function finishLoad(){
- if(pending===null)return;
- clearTimeout(timer);
- const target=pending;
- pending=null;
- show(target);
-}
-function beginLoad(index){
- clearTimeout(timer);
- pending=index;
- current=-1;
- stages.forEach(id=>{byId(id).hidden=true});
- byId('progress').hidden=true;
- byId('loading').hidden=false;
- byId('loading-title').textContent=builds[index].title;
- byId('load-log').replaceChildren();
- byId('loading-title').focus();
- let step=0;
- function next(){
-  if(pending!==index)return;
-  const [percent,line]=builds[index].logs[step++];
-  const logLine=document.createElement('p');
-  logLine.textContent=line;
-  byId('load-log').appendChild(logLine);
-  byId('loading-fill').style.width=percent+'%';
-  byId('load-percent').textContent=percent+'%';
-  byId('loading-track').setAttribute('aria-valuenow',String(percent));
-  timer=setTimeout(step<builds[index].logs.length?next:finishLoad,percent===100?650:index===3?1000:820);
- }
- next();
-}
-byId('skip-load').addEventListener('click',finishLoad);
-function bindForm(formId,inputId,feedbackId,index,correct,hint){
- const input=byId(inputId);
- byId(formId).addEventListener('submit',event=>{
-  event.preventDefault();
-  if(current!==index)return;
-  if(correct(input.value)){
-   byId(feedbackId).textContent='';
-   beginLoad(index+1);
-  }else{
-   byId(feedbackId).textContent=typeof hint==='function'?hint(input.value):hint;
-   input.select();
-  }
- });
-}
-bindForm('flowers','flower-answer','flower-feedback',0,value=>Number(value.trim())===7,'哈哈哈，数粉色的！');
-bindForm('cipher','cipher-answer','cipher-feedback',1,value=>value.toUpperCase().replace(/\s/g,'')==='LOVEYOU',value=>value.toUpperCase().replace(/\s/g,'')==='LY'?'LY 是对的，再把缩写补全！':'先按字母表解码，再想想缩写。');
-document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{
- if(current!==2)return;
- if(button.dataset.choice==='gold')beginLoad(3);
- else byId('gift-feedback').textContent='红盒和绿盒的便签互相矛盾哦。';
-}));
-beginLoad(0);
+const scenes=['post','desk','stars','gifts','together'];
+const sceneNames=['雪中的狐狸和企鹅','狐狸的书桌','企鹅和冬日星空','圣诞树旁的礼物','窗边的狐狸和企鹅'];
+const panels=['intro','stage1','stage2','stage3','loading'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=-1, pending=null, timers=[], transitioning=false;
+function setArt(i){scenes.forEach((name,j)=>byId('scene-'+name).classList.toggle('active',i===j));byId('art').setAttribute('aria-label',sceneNames[i]);}
+function showPanel(id){panels.forEach(name=>byId(name).hidden=name!==id);}
+function stopTimers(){timers.forEach(clearTimeout);timers=[];}
+function later(callback,delay){timers.push(setTimeout(callback,reduce?40:delay));}
+function updateDots(index){byId('dots').hidden=index<0||index>2;byId('dots').querySelectorAll('span').forEach((dot,i)=>{dot.classList.toggle('done',i<index);dot.classList.toggle('active',i===index);});}
+function show(index){stopTimers();pending=null;transitioning=false;current=index;byId('skip-load').hidden=true;byId('feedback').textContent='';if(index===3){window.location.assign('/1225/letter/');return}setArt(index+1);showPanel('stage'+(index+1));updateDots(index);byId('stage'+(index+1)+'-title').focus({preventScroll:true});}
+const lines=[['等一下啊。','好了，宝宝。'],['哈哈哈。','下一关。'],['嘿嘿。','还有一个。'],['稍等我一下。','好了，给你。']];
+function loadNext(index){stopTimers();current=-1;pending=index;transitioning=true;showPanel('loading');updateDots(-1);setArt(index+1);byId('skip-load').hidden=false;const envelope=byId('load-envelope');envelope.className='envelope';void envelope.offsetWidth;envelope.classList.add(index===3?'open':'fly');const message=byId('message');message.textContent=lines[index][0];const fill=byId('fill');fill.style.transition='none';fill.style.width='7%';byId('progress').setAttribute('aria-valuenow','7');void fill.offsetWidth;fill.style.transition='';later(()=>{fill.style.width='56%';byId('progress').setAttribute('aria-valuenow','56')},100);later(()=>{message.textContent=lines[index][1];fill.style.width='100%';byId('progress').setAttribute('aria-valuenow','100')},index===3?1800:950);later(()=>show(index),index===3?2850:1700);}
+byId('start').addEventListener('click',()=>{if(!transitioning)loadNext(0)});
+byId('skip-load').addEventListener('click',()=>{if(pending!==null)show(pending)});
+function wrong(element){element.classList.remove('wrong');void element.offsetWidth;element.classList.add('wrong');byId('feedback').textContent='再试一次';later(()=>element.classList.remove('wrong'),420);}
+function bindForm(id,inputId,index,valid){const input=byId(inputId);byId(id).addEventListener('submit',e=>{e.preventDefault();if(current!==index||transitioning)return;if(valid(input.value)){input.blur();loadNext(index+1)}else{wrong(input);input.select()}})}
+bindForm('flowers','flower-answer',0,value=>Number(value.trim())===7);
+bindForm('cipher','cipher-answer',1,value=>value.toLowerCase().replace(/\s+/g,'')==='loveyou');
+const gifts=[...document.querySelectorAll('[data-choice]')];
+gifts.forEach(gift=>gift.addEventListener('click',()=>{if(current!==2||transitioning)return;if(gift.dataset.choice!=='gold'){wrong(gift);return}transitioning=true;gifts.forEach(g=>g.disabled=true);gift.classList.add('opened');later(()=>loadNext(3),650)}));
+for(let i=0;i<35;i++){const dot=document.createElement('i');dot.className='flake';const size=1+Math.random()*3.5;dot.style.cssText='--x:'+(Math.random()*100)+'%;--s:'+size+'px;--o:'+(0.18+Math.random()*.61)+';--duration:'+(7+Math.random()*13)+'s;--delay:-'+Math.random()*22+'s;--drift:'+(-75+Math.random()*150)+'px';byId('snow').appendChild(dot)}
 </script>
 </body>
 </html>
