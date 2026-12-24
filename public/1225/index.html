@@ -108,6 +108,14 @@ form{margin:0}
 }
 @media(max-width:350px){body{padding:8px}.paper{padding:24px 16px}.art{height:210px}.gift-grid{gap:5px}.package{width:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.snow,.shimmer{display:none}}
+
+#surprise-title,#find-title{font-size:clamp(38px,6vw,55px);font-weight:700;line-height:1.25;color:var(--berry);margin:0 auto 30px;max-width:330px;animation:surprise-in .7s cubic-bezier(.2,.75,.24,1) both}
+@keyframes surprise-in{0%{opacity:0;transform:scale(.75)}65%{opacity:1;transform:scale(1.045)}100%{opacity:1;transform:scale(1)}}
+.choice-stack{display:grid;justify-items:center;gap:12px}
+.web-choice{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:250px;min-height:48px;padding:10px 17px;border:1px solid #b18d83;border-radius:24px;color:var(--berry);background:transparent;text-decoration:none;font-weight:600;transition:background .18s,transform .18s}
+.web-choice:hover{background:#f1e2d4;transform:translateY(-2px)}.web-choice:focus-visible{outline:3px solid #bc8d50;outline-offset:4px}
+.wait-copy{margin:-10px 0 23px;font-size:16px;color:#665b4f}
+@media(max-width:680px){#surprise-title,#find-title{font-size:clamp(33px,9.5vw,46px);margin-bottom:22px}}
 </style>
 </head>
 <body>
@@ -150,6 +158,18 @@ form{margin:0}
      <button type="button" class="gift" style="--wrap:#c79a53" data-choice="gold" aria-label="金盒：不在金盒里"><span class="package" aria-hidden="true"><span class="gift-body"></span><span class="gift-lid"></span></span><span>不在金盒里。</span></button>
     </div>
    </section>
+   <section id="surprise" class="panel center" aria-labelledby="surprise-title" hidden>
+    <h1 id="surprise-title" tabindex="-1">纸巾盒下有惊喜。</h1>
+    <div class="choice-stack">
+     <button type="button" class="action" id="go-find">去找</button>
+     <a class="web-choice" href="/1225/letter/">Continue on web</a>
+    </div>
+   </section>
+   <section id="find" class="panel center" aria-labelledby="find-title" hidden>
+    <h1 id="find-title" tabindex="-1">纸巾盒下有惊喜。</h1>
+    <p class="wait-copy">等你回来。</p>
+    <a class="web-choice" href="/1225/letter/">Continue on web</a>
+   </section>
    <section id="loading" class="panel loading" aria-label="正在加载" hidden>
     <div>
      <div class="envelope" id="load-envelope" aria-hidden="true"><div class="sheet"></div><div class="seal"></div></div>
@@ -168,7 +188,7 @@ form{margin:0}
 const byId=id=>document.getElementById(id);
 const scenes=['post','desk','stars','gifts','together'];
 const sceneNames=['雪中的狐狸和企鹅','狐狸的书桌','企鹅和冬日星空','圣诞树旁的礼物','窗边的狐狸和企鹅'];
-const panels=['intro','stage1','stage2','stage3','loading'];
+const panels=['intro','stage1','stage2','stage3','loading','surprise','find'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current=-1, pending=null, timers=[], transitioning=false;
 function setArt(i){scenes.forEach((name,j)=>byId('scene-'+name).classList.toggle('active',i===j));byId('art').setAttribute('aria-label',sceneNames[i]);}
@@ -176,10 +196,11 @@ function showPanel(id){panels.forEach(name=>byId(name).hidden=name!==id);}
 function stopTimers(){timers.forEach(clearTimeout);timers=[];}
 function later(callback,delay){timers.push(setTimeout(callback,reduce?40:delay));}
 function updateDots(index){byId('dots').hidden=index<0||index>2;byId('dots').querySelectorAll('span').forEach((dot,i)=>{dot.classList.toggle('done',i<index);dot.classList.toggle('active',i===index);});}
-function show(index){stopTimers();pending=null;transitioning=false;current=index;byId('skip-load').hidden=true;byId('feedback').textContent='';if(index===3){window.location.assign('/1225/letter/');return}setArt(index+1);showPanel('stage'+(index+1));updateDots(index);byId('stage'+(index+1)+'-title').focus({preventScroll:true});}
+function show(index){stopTimers();pending=null;transitioning=false;current=index;byId('skip-load').hidden=true;byId('feedback').textContent='';if(index===3){setArt(4);showPanel('surprise');updateDots(-1);byId('surprise-title').focus({preventScroll:true});return}setArt(index+1);showPanel('stage'+(index+1));updateDots(index);byId('stage'+(index+1)+'-title').focus({preventScroll:true});}
 const lines=[['等一下啊。','好了，宝宝。'],['哈哈哈。','下一关。'],['嘿嘿。','还有一个。'],['稍等我一下。','好了，给你。']];
 function loadNext(index){stopTimers();current=-1;pending=index;transitioning=true;showPanel('loading');updateDots(-1);setArt(index+1);byId('skip-load').hidden=false;const envelope=byId('load-envelope');envelope.className='envelope';void envelope.offsetWidth;envelope.classList.add(index===3?'open':'fly');const message=byId('message');message.textContent=lines[index][0];const fill=byId('fill');fill.style.transition='none';fill.style.width='7%';byId('progress').setAttribute('aria-valuenow','7');void fill.offsetWidth;fill.style.transition='';later(()=>{fill.style.width='56%';byId('progress').setAttribute('aria-valuenow','56')},100);later(()=>{message.textContent=lines[index][1];fill.style.width='100%';byId('progress').setAttribute('aria-valuenow','100')},index===3?1800:950);later(()=>show(index),index===3?2850:1700);}
 byId('start').addEventListener('click',()=>{if(!transitioning)loadNext(0)});
+byId('go-find').addEventListener('click',()=>{if(current===3&&!transitioning){showPanel('find');byId('find-title').focus({preventScroll:true});}});
 byId('skip-load').addEventListener('click',()=>{if(pending!==null)show(pending)});
 function wrong(element){element.classList.remove('wrong');void element.offsetWidth;element.classList.add('wrong');byId('feedback').textContent='再试一次';later(()=>element.classList.remove('wrong'),420);}
 function bindForm(id,inputId,index,valid){const input=byId(inputId);byId(id).addEventListener('submit',e=>{e.preventDefault();if(current!==index||transitioning)return;if(valid(input.value)){input.blur();loadNext(index+1)}else{wrong(input);input.select()}})}
